@@ -1,124 +1,123 @@
 import Link from "next/link";
-import Button from "@/components/Button";
-import { Badge, CtaBand, PageHero, Section } from "@/components/Page";
-import { ChatMockup, DashboardMockup, SiteMockup } from "@/components/Mockups";
-import { brand } from "@/lib/brand";
-import { demos, industries, process, services, stack } from "@/lib/content";
+import Hero from "@/components/hero/Hero";
+import { Arrow } from "@/components/Button";
+import { Card, CtaBand, Section } from "@/components/Page";
+import ServicesExplorer from "@/components/services/ServicesExplorer";
+import ProjectShowcase from "@/components/work/ProjectShowcase";
+import DemoSwitcher from "@/components/demos/DemoSwitcher";
+import ProcessTimeline from "@/components/ProcessTimeline";
+import SplitHeading from "@/components/motion/SplitHeading";
+import { industries, stack } from "@/lib/content";
 
-const mockups = [<ChatMockup key="c" />, <DashboardMockup key="d" />, <SiteMockup key="s" />];
+const industryArt = ["M4 16h4l2-5h6l2 5h4M7 16a2 2 0 1 0 4 0M15 16a2 2 0 1 0 4 0", "M12 4v16M4 12h16", "M4 9l8-5 8 5v10H4zM9 19v-6h6v6"];
 
 export default function Home() {
   return (
     <>
-      <PageHero
-        eyebrow={brand.fullName}
-        title="Software and AI that take manual work off your business."
-        lead="We build websites, business systems, automation and AI assistants for small and mid-sized businesses that still run on spreadsheets, phone calls and chat messages."
-      >
-        <Button href="/contact">Book a free assessment</Button>
-        <Button href="/our-work" variant="quiet">
-          See our concept demos
-        </Button>
-      </PageHero>
+      <Hero />
 
       <Section
+        eyebrow="Services"
         title="Problems we fix"
         lead="Start with the problem. The tool comes second."
       >
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
-            <article key={s.slug} className="rounded-lg border border-line bg-raised p-6">
-              <h3 className="text-xl font-semibold">{s.title}</h3>
-              <p className="mt-3 text-sm text-muted">&ldquo;{s.problem}&rdquo;</p>
-              <p className="mt-3 text-sm">{s.blurb}</p>
-            </article>
-          ))}
-        </div>
-        <p className="mt-8 text-sm text-muted">
-          Every project is scoped before it is priced, and we tell you plainly if something is not a good fit.
-        </p>
-        <div className="mt-4">
-          <Link href="/services" className="font-semibold text-brand hover:underline">
+        <ServicesExplorer />
+        <p data-reveal className="mt-10 max-w-2xl text-sm text-muted">
+          Every project is scoped before it is priced, and we tell you plainly if something is not a good fit.{" "}
+          <Link href="/services" className="font-semibold text-brand-ink hover:text-ink">
             All services
           </Link>
+        </p>
+      </Section>
+
+      <ProjectShowcase />
+
+      <Section
+        tone="light"
+        eyebrow="Try it yourself"
+        title="Working demos, not just slides."
+        highlight={["Working"]}
+        lead="Click around. These run in your browser with fictional businesses and sample data, so you can see how the tools behave before you decide."
+        className="overflow-hidden"
+      >
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[60%] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(37,99,235,0.10),transparent)]" />
+        <div data-reveal className="relative">
+          <DemoSwitcher />
         </div>
       </Section>
 
-      <section className="border-y border-line bg-raised">
-        <Section
-          title="See what we can build"
-          lead="Three concept demos, built with sample data. They show the kind of work we do and are not real client projects."
-        >
-          <div className="grid gap-6 lg:grid-cols-3">
-            {demos.map((d, i) => (
-              <article key={d.slug} className="space-y-4">
-                {mockups[i]}
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge>Concept demo</Badge>
-                  <Badge>{d.status}</Badge>
-                </div>
-                <h3 className="text-xl font-semibold">{d.title}</h3>
-                <p className="text-sm text-muted">{d.problem}</p>
-              </article>
-            ))}
-          </div>
-        </Section>
-      </section>
-
       <Section
+        eyebrow="Industries"
         title="Industries we start with"
         lead="Each industry page explains the common problems and the tools that help."
       >
-        <div className="grid gap-5 md:grid-cols-3">
-          {industries.map((ind) => (
-            <Link
-              key={ind.slug}
-              href={`/industries/${ind.slug}`}
-              className="rounded-lg border border-line bg-raised p-6 transition-colors hover:border-brand"
-            >
-              <h3 className="text-xl font-semibold">{ind.name}</h3>
-              <p className="mt-3 text-sm text-muted">{ind.summary}</p>
-              <span className="mt-4 inline-block text-sm font-semibold text-brand">Read more</span>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {industries.map((ind, i) => (
+            <Link key={ind.slug} href={`/industries/${ind.slug}`} className="group block h-full">
+              <Card className="flex h-full flex-col">
+                <span className="grid h-11 w-11 place-items-center rounded-md border border-line bg-white/[0.03] text-accent transition-colors group-hover:border-accent/40">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d={industryArt[i]} />
+                  </svg>
+                </span>
+                <h3 className="mt-6 text-xl font-semibold">{ind.name}</h3>
+                <p className="mt-2 flex-1 text-[15px] text-muted">{ind.summary}</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-ink">
+                  See how we help <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+              </Card>
             </Link>
           ))}
         </div>
       </Section>
 
-      <section className="border-y border-line bg-raised">
-        <Section title="How a project works" lead="Clear steps, and nothing gets built before you approve the scope.">
-          <ol className="grid gap-5 md:grid-cols-5">
-            {process.map((p, i) => (
-              <li key={p.step} className="rounded-lg border border-line bg-surface p-5">
-                <div className="font-display text-3xl font-bold text-brand">{i + 1}</div>
-                <h3 className="mt-2 text-lg font-semibold">{p.step}</h3>
-                <p className="mt-2 text-sm text-muted">{p.text}</p>
-              </li>
-            ))}
-          </ol>
-        </Section>
+      <section className="relative border-y border-line bg-gradient-to-b from-raised/50 to-surface">
+        <div className="mx-auto grid grid-cols-1 max-w-page gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <p data-reveal className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand-ink">
+              <span aria-hidden="true" className="h-px w-6 bg-gradient-to-r from-transparent to-current" />
+              Process
+            </p>
+            <SplitHeading text="How a project works" className="mt-5 text-3xl font-semibold leading-[1.1] md:text-[2.75rem]" />
+            <p data-reveal className="mt-5 max-w-md text-lg text-muted">
+              Clear steps, and nothing gets built before you approve the scope.
+            </p>
+          </div>
+          <ProcessTimeline />
+        </div>
       </section>
 
-      <Section title="Why work with us">
-        <div className="grid gap-5 md:grid-cols-3">
+      <Section tone="light" eyebrow="Why Larus" title="Why work with us">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {[
-            ["Fixed scope, written down", "You see what is included, what is not, and the price, before any work starts."],
-            ["A working demo, not just slides", "Look at concept demos of similar tools before you decide."],
-            ["Support after launch", "Monthly plans cover updates, backups, fixes and small changes."],
-          ].map(([t, d]) => (
-            <div key={t} className="rounded-lg border border-line bg-raised p-6">
-              <h3 className="text-lg font-semibold">{t}</h3>
-              <p className="mt-2 text-sm text-muted">{d}</p>
+            ["Fixed scope, written down", "You see what is included, what is not, and the price, before any work starts.", "M5 4h10l4 4v12H5zM9 12h6M9 16h4"],
+            ["A working demo, not just slides", "Look at concept demos of similar tools before you decide.", "M4 5h16v11H4zM9 20h6M12 16v4"],
+            ["Support after launch", "Monthly plans cover updates, backups, fixes and small changes.", "M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"],
+          ].map(([t, d, icon]) => (
+            <div key={t} data-reveal className="rounded-xl border border-line bg-raised p-7 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.12)] transition-shadow duration-300 hover:shadow-[0_1px_2px_rgba(15,23,42,0.04),0_24px_48px_-20px_rgba(37,99,235,0.25)]">
+              <span className="grid h-11 w-11 place-items-center rounded-md bg-brand/10 text-brand-ink">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d={icon} />
+                </svg>
+              </span>
+              <h3 className="mt-6 text-lg font-semibold">{t}</h3>
+              <p className="mt-2 text-[15px] text-muted">{d}</p>
             </div>
           ))}
         </div>
-        <p className="mt-8 text-sm text-muted">Technology we work with:</p>
-        <ul className="mt-3 flex flex-wrap gap-2">
-          {stack.map((t) => (
-            <li key={t} className="rounded-sm border border-line px-3 py-1 text-sm text-muted">
-              {t}
-            </li>
-          ))}
-        </ul>
+        <div data-reveal className="mt-12 rounded-xl border border-line bg-sunken p-6 md:p-8">
+          <p className="text-sm font-semibold">Technology we work with</p>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {stack.map((t) => (
+              <li
+                key={t}
+                className="rounded-full border border-line bg-raised px-3.5 py-1.5 text-sm text-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-ink/40 hover:text-ink"
+              >
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
 
       <CtaBand />

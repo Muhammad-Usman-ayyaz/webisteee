@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Button from "@/components/Button";
-import { ChatMockup } from "@/components/Mockups";
-import { Badge, CtaBand, PageHero, Section } from "@/components/Page";
+import ChatDemo from "@/components/demos/ChatDemo";
+import { Card, CtaBand, PageHero, Section } from "@/components/Page";
+import { brand } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "AI Solutions",
@@ -22,39 +23,50 @@ export default function AiPage() {
       <PageHero
         eyebrow="AI Solutions"
         title="AI assistants that work from your information, and know when to hand over to you."
+        highlight={["hand", "over"]}
         lead="We build assistants for specific jobs, such as answering customers and booking appointments. We do not promise that AI replaces your team."
       >
-        <Button href="/contact">Discuss your project</Button>
+        <Button href={brand.bookingUrl} magnetic arrow>
+          Discuss your project
+        </Button>
+        <Button href="#demo" variant="quiet">
+          Try the demo
+        </Button>
       </PageHero>
 
-      <Section title="What we build">
-        <div className="grid gap-10 lg:grid-cols-2">
-          <ul className="space-y-4">
-            {items.map(([t, d]) => (
-              <li key={t} className="rounded-lg border border-line bg-raised p-5">
-                <h3 className="text-lg font-semibold">{t}</h3>
-                <p className="mt-1 text-sm text-muted">{d}</p>
-              </li>
-            ))}
-          </ul>
+      <Section id="demo" eyebrow="Concept demo" title="Talk to a sample clinic assistant" lead="Ask about opening hours, prices or booking, or say you have a toothache to see a hand-over to a person.">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+          <div data-reveal>
+            <ChatDemo />
+          </div>
           <div className="space-y-3">
-            <ChatMockup />
-            <Badge>Concept preview, sample data</Badge>
+            <h3 data-reveal className="text-sm font-semibold uppercase tracking-[0.16em] text-muted">What we build</h3>
+            <ul className="space-y-3">
+              {items.map(([t, d], i) => (
+                <li key={t} data-reveal className="spotlight flex gap-4 rounded-xl border border-line bg-raised/40 p-5 transition-colors hover:border-line-strong">
+                  <span className="font-mono text-sm text-accent">0{i + 1}</span>
+                  <div>
+                    <h4 className="font-semibold">{t}</h4>
+                    <p className="mt-1 text-sm text-muted">{d}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </Section>
 
-      <Section title="What to expect, honestly">
-        <div className="grid gap-5 md:grid-cols-3">
+      <Section tone="light" eyebrow="Honest expectations" title="What to expect, honestly">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {[
             ["It uses your information", "The assistant answers from the content you give it. We test it on real questions before launch."],
             ["It has running costs", "AI services charge by usage. We estimate this before you decide and can set a monthly cap."],
             ["You stay in control", "Unusual questions are handed to a person. We review wrong answers and update the assistant after launch."],
           ].map(([t, d]) => (
-            <div key={t} className="rounded-lg border border-line bg-raised p-6">
+            <Card key={t} className="bg-raised shadow-[0_12px_32px_-16px_rgba(15,23,42,0.15)]">
               <h3 className="text-lg font-semibold">{t}</h3>
-              <p className="mt-2 text-sm text-muted">{d}</p>
-            </div>
+              <p className="mt-2 text-[15px] text-muted">{d}</p>
+            </Card>
           ))}
         </div>
       </Section>

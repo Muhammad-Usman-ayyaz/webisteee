@@ -1,53 +1,95 @@
 export type Tier = "Starter" | "Growth" | "Custom";
 
+export type ServiceIcon = "web" | "ai" | "software" | "automation" | "commerce" | "transform";
+
+// The six main services. Every item from the earlier service list is kept: "Business systems"
+// and "Custom software" are combined under Custom Business Software, and their old anchors
+// (#business-systems, #custom-software) still resolve on the Services page.
 export const services = [
   {
     slug: "websites",
-    title: "Websites",
+    title: "Website Development",
+    short: "Websites",
+    icon: "web" as ServiceIcon,
     tier: "Starter" as Tier,
+    href: "/services#websites",
     blurb: "A clear, fast website that explains what you do and makes it easy to get in touch or book.",
     items: ["Business and corporate websites", "Landing pages", "Website redesigns", "Online booking pages"],
     problem: "Your current site is outdated, slow on phones, or doesn't bring in enquiries.",
   },
   {
     slug: "ai-assistants",
-    title: "AI assistants",
+    title: "AI Solutions",
+    short: "AI",
+    icon: "ai" as ServiceIcon,
     tier: "Growth" as Tier,
+    href: "/ai-solutions",
     blurb: "A chat assistant that answers customer questions from your own information and books appointments.",
     items: ["Website chatbots", "WhatsApp assistants", "Knowledge-base assistants", "Lead capture and hand-off to you"],
     problem: "Customers message after hours and wait too long for a reply.",
   },
   {
-    slug: "business-systems",
-    title: "Business systems",
+    slug: "custom-software",
+    title: "Custom Business Software",
+    short: "Software",
+    icon: "software" as ServiceIcon,
     tier: "Growth" as Tier,
-    blurb: "Simple software that replaces spreadsheets and paper: customers, stock, orders and invoices in one place.",
-    items: ["CRM", "Inventory and stock", "Booking and scheduling", "Dashboards and reports"],
+    tierLabel: "Growth to custom",
+    href: "/services#custom-software",
+    aliases: ["business-systems"],
+    blurb:
+      "Simple software that replaces spreadsheets and paper: customers, stock, orders and invoices in one place. Larger portals, POS and management systems are scoped case by case.",
+    items: [
+      "CRM",
+      "Inventory and stock",
+      "Booking and scheduling",
+      "Dashboards and reports",
+      "Customer and vendor portals",
+      "POS and sales systems",
+      "Management software for your industry",
+      "Integrations with existing software",
+    ],
     problem: "Stock, customers and orders live in spreadsheets, notebooks and chat threads.",
+    problemAlt: "Off-the-shelf software doesn't fit your process, and workarounds keep growing.",
   },
   {
     slug: "automation",
-    title: "Automation",
+    title: "Business Automation",
+    short: "Automation",
+    icon: "automation" as ServiceIcon,
     tier: "Growth" as Tier,
+    href: "/services#automation",
     blurb: "Connect the tools you already use so repeat tasks happen on their own.",
     items: ["Email and follow-up workflows", "Invoice and document automation", "Appointment reminders", "Data sync between apps"],
     problem: "Your team re-types the same information into several tools every day.",
   },
   {
     slug: "e-commerce",
-    title: "Online stores",
+    title: "E-commerce Solutions",
+    short: "E-commerce",
+    icon: "commerce" as ServiceIcon,
     tier: "Growth" as Tier,
+    href: "/services#e-commerce",
     blurb: "A store that is easy to run: products, orders, payments and shipping set up properly.",
     items: ["Online stores", "Order management", "Payment and shipping integrations"],
     problem: "You want to sell online but don't want a complicated platform to manage.",
   },
   {
-    slug: "custom-software",
-    title: "Custom software",
+    slug: "digital-transformation",
+    title: "Digital Transformation",
+    short: "Transformation",
+    icon: "transform" as ServiceIcon,
     tier: "Custom" as Tier,
-    blurb: "Portals, POS and management systems built around how your business actually works. Scoped case by case.",
-    items: ["Customer and vendor portals", "POS and sales systems", "Management software for your industry", "Integrations with existing software"],
-    problem: "Off-the-shelf software doesn't fit your process, and workarounds keep growing.",
+    href: "/services#digital-transformation",
+    blurb:
+      "A step-by-step plan to move a business off paper, spreadsheets and chat threads, starting with the change that saves the most time.",
+    items: [
+      "Assessment of current tools and manual work",
+      "A prioritised roadmap, one step at a time",
+      "Moving existing data into the new systems",
+      "Staff handover and simple how-to guides",
+    ],
+    problem: "Work is spread across paper, spreadsheets and several apps, and it is unclear where to start.",
   },
 ];
 
@@ -112,30 +154,43 @@ export const demos = [
     title: "AI business assistant",
     problem: "Customers ask questions and want appointments outside working hours.",
     solution: "A chat assistant that answers from the business's own information and books appointments.",
-    status: "In build",
+    status: "Interactive demo",
+    sample: "Brightsmile Dental (fictional)",
+    stack: ["React", "TypeScript", "Scripted responses"],
   },
   {
     slug: "crm-inventory",
     title: "CRM and inventory dashboard",
     problem: "Stock, customers and orders are spread across spreadsheets and notebooks.",
     solution: "One dashboard for customers, stock levels, orders and low-stock alerts, with staff roles.",
-    status: "In build",
+    status: "Interactive demo",
+    sample: "Harbor Auto Parts (fictional)",
+    stack: ["React", "TypeScript", "SVG charts"],
   },
   {
     slug: "workshop-website",
     title: "Auto workshop website",
     problem: "Bookings arrive by phone and some are lost; the website does not help.",
     solution: "A modern website with service pages and online booking, linked to the AI assistant.",
-    status: "In build",
+    status: "Interactive demo",
+    sample: "Ridgeway Motors (fictional)",
+    stack: ["Next.js", "React", "Tailwind CSS"],
   },
 ];
 
-export const process = [
-  { step: "Talk", text: "A short call to understand your problem, your tools and your budget." },
-  { step: "Proposal", text: "A written scope: what you get, what is not included, timeline and price." },
-  { step: "Agreement", text: "You approve the scope and pay a deposit. We start only after that." },
-  { step: "Build and test", text: "We show progress at each milestone and test before every handover." },
-  { step: "Launch and support", text: "We deploy, hand over everything you need and offer a monthly support plan." },
+export const processSteps = [
+  { step: "Discovery", text: "A short call to understand your problem, your tools and your budget." },
+  {
+    step: "Planning",
+    text: "A written scope: what you get, what is not included, timeline and price. You approve it and pay a deposit. We start only after that.",
+  },
+  { step: "Design", text: "You see how screens and pages will look and work before we build them, and we adjust them with you." },
+  { step: "Development", text: "We build in milestones and show you progress at each one." },
+  { step: "Testing", text: "Everything is tested on phones and desktops before every handover." },
+  {
+    step: "Deployment and support",
+    text: "We deploy, hand over everything you need and offer a monthly support plan.",
+  },
 ];
 
 export const stack = ["Next.js", "React", "TypeScript", "Node.js", "PostgreSQL", "MongoDB", "WhatsApp Business API", "AI model APIs"];

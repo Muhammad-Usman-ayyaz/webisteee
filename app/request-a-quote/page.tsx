@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import EnquiryForm from "@/components/EnquiryForm";
-import { PageHero, Section } from "@/components/Page";
+import { PageHero } from "@/components/Page";
 
 export const metadata: Metadata = {
   title: "Request a Quote",
@@ -13,13 +13,16 @@ export default function QuotePage() {
       <PageHero
         eyebrow="Request a quote"
         title="Tell us about your project."
+        highlight={["project."]}
         lead="Share the problem, your budget range and timeline. We reply with questions or next steps. A price is only given after we agree the scope."
       />
-      <Section>
-        <div className="max-w-3xl">
-          <EnquiryForm mode="quote" />
+      <section className="relative">
+        <div className="mx-auto max-w-4xl px-5 py-16 md:px-8 md:py-24">
+          <div data-reveal className="rounded-xl border border-line bg-gradient-to-b from-raised/70 to-raised/20 p-6 shadow-[0_40px_120px_-60px_rgba(37,99,235,0.6)] md:p-10">
+            <EnquiryForm mode="quote" />
+          </div>
         </div>
-      </Section>
+      </section>
     </>
   );
 }

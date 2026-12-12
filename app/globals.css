@@ -1,48 +1,235 @@
-@import "@fontsource-variable/space-grotesk";
 @import "@fontsource-variable/inter";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --surface: #0a0c0f;
-  --surface-raised: #14181d;
-  --ink: #f2f4ef;
-  --ink-muted: #9ba4ae;
-  --line: #252b33;
-  --brand: #c5f02c;
-  --on-brand: #0a0c0f;
+/* ------------------------------------------------------------------
+   Design tokens. Components use these through Tailwind (bg-surface,
+   text-muted, border-line ...). `.theme-light` re-maps them so any
+   section can switch to the light palette without new classes.
+------------------------------------------------------------------- */
+:root,
+.theme-dark {
+  --surface: 8 13 27;
+  --surface-raised: 17 27 50;
+  --surface-sunken: 5 9 20;
+  --ink: 248 250 252;
+  --ink-muted: 148 163 184;
+  --line: rgba(148, 163, 184, 0.14);
+  --line-strong: rgba(148, 163, 184, 0.28);
+  --brand: 37 99 235;
+  --brand-ink: 124 196 255; /* blue for text on dark: 9:1 on navy */
+  --accent: 34 211 238;
+  --on-brand: 248 250 252;
+  --glow: 37, 99, 235;
+}
+
+.theme-dark { color: rgb(var(--ink)); color-scheme: dark; }
+
+.theme-light {
+  --surface: 248 250 252;
+  --surface-raised: 255 255 255;
+  --surface-sunken: 238 242 247;
+  --ink: 11 18 36;
+  --ink-muted: 71 85 105;
+  --line: rgba(15, 23, 42, 0.1);
+  --line-strong: rgba(15, 23, 42, 0.2);
+  --brand-ink: 29 78 216;
+  --accent: 14 116 144;
+  color-scheme: light;
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
 }
 
 html {
   color-scheme: dark;
-  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--surface);
-  color: var(--ink);
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
   font-family: "Inter Variable", system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.6;
+  font-feature-settings: "cv11", "ss01", "ss03";
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4 {
-  font-family: "Space Grotesk Variable", system-ui, sans-serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
-.dot-grid {
-  background-image: radial-gradient(var(--line) 1.5px, transparent 1.5px);
-  background-size: 32px 32px;
-}
+p { text-wrap: pretty; }
+
+select option { background: #111b32; color: #f8fafc; }
+
+::selection { background: rgba(34, 211, 238, 0.3); }
 
 :focus-visible {
-  outline: 2px solid var(--brand);
+  outline: 2px solid rgb(var(--accent));
   outline-offset: 3px;
+  border-radius: 6px;
 }
 
+/* ------------------------------ Atmosphere ------------------------------ */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+
+.bg-aurora {
+  background:
+    radial-gradient(60% 50% at 70% 20%, rgba(37, 99, 235, 0.32), transparent 70%),
+    radial-gradient(40% 40% at 15% 35%, rgba(34, 211, 238, 0.12), transparent 70%),
+    radial-gradient(50% 50% at 50% 110%, rgba(37, 99, 235, 0.18), transparent 70%);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, #f8fafc 10%, #9fd8ff 45%, #22d3ee 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.theme-light .text-gradient {
+  background: linear-gradient(100deg, #0b1224 10%, #1d4ed8 55%, #0e7490 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.hairline-top {
+  position: relative;
+}
+.hairline-top::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124, 196, 255, 0.5), transparent);
+}
+
+/* Glass panel: used sparingly for floating interface previews. */
+.glass {
+  background: linear-gradient(180deg, rgba(17, 27, 50, 0.78), rgba(8, 13, 27, 0.72));
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+    0 24px 60px -20px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(8, 13, 27, 0.4);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* Card with a pointer-following spotlight (pointer position set by MotionLayer). */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 132, 255, 0.14), transparent 45%);
+  z-index: -1;
+}
+.spotlight:hover::after { opacity: 1; }
+
+/* ------------------------------ Motion ------------------------------ */
+/* Split headings: each word sits in a clipping wrapper. */
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.split-word > span { display: inline-block; will-change: transform; }
+
+/* Hidden-until-revealed state only applies once JS has run and motion is allowed,
+   so content is always visible without JS or with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] { opacity: 0; transform: translateY(28px); }
+  .js [data-split] .split-word > span { transform: translateY(105%); }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes typing-dot {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes draw {
+  from { stroke-dashoffset: var(--len, 60); }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@layer utilities {
+.animate-float { animation: float-y 7s ease-in-out infinite; }
+.animate-marquee { animation: marquee 40s linear infinite; }
+.animate-fade-up { animation: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.pulse-dot { position: relative; }
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+.typing-dot { animation: typing-dot 1.2s ease-in-out infinite; }
+}
+
+/* Animated service icons: strokes draw in when the parent is active or hovered. */
+.icon-draw path,
+.icon-draw rect,
+.icon-draw circle,
+.icon-draw line,
+.icon-draw polyline {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 0;
+}
+.group:hover .icon-draw :is(path, rect, circle, line, polyline),
+[data-active="true"] .icon-draw :is(path, rect, circle, line, polyline) {
+  animation: draw 0.9s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+/* Concept badge stays readable on light sections. */
+.theme-light .badge-concept { color: #92400e; border-color: rgba(146, 64, 14, 0.3); background: rgba(251, 191, 36, 0.12); }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
