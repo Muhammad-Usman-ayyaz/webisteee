@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Button from "@/components/Button";
 import ChatDemo from "@/components/demos/ChatDemo";
 import { Card, CtaBand, PageHero, Section } from "@/components/Page";
@@ -29,15 +30,21 @@ export default function AiPage() {
         <Button href={brand.bookingUrl} magnetic arrow>
           Discuss your project
         </Button>
-        <Button href="#demo" variant="quiet">
+        <Button href="/demos/ai-assistant" variant="quiet">
           Try the demo
         </Button>
       </PageHero>
 
-      <Section id="demo" eyebrow="Concept demo" title="Talk to a sample clinic assistant" lead="Ask about opening hours, prices or booking, or say you have a toothache to see a hand-over to a person.">
+      <Section id="demo" eyebrow="Concept demo" title="Talk to a sample clinic assistant" lead="Ask about opening hours, prices or parking, book an appointment, or ask something it can't answer to see the hand-off to a person.">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
           <div data-reveal>
             <ChatDemo />
+            <p className="mt-4 text-sm text-muted">
+              <Link href="/demos/ai-assistant" className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-current">
+                Open the full demo page
+              </Link>{" "}
+              for more room and an explanation of how a real version works.
+            </p>
           </div>
           <div className="space-y-3">
             <h3 data-reveal className="text-sm font-semibold uppercase tracking-[0.16em] text-muted">What we build</h3>

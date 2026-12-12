@@ -156,7 +156,8 @@ export const demos = [
     solution: "A chat assistant that answers from the business's own information and books appointments.",
     status: "Interactive demo",
     sample: "Brightsmile Dental (fictional)",
-    stack: ["React", "TypeScript", "Scripted responses"],
+    stack: ["React", "TypeScript", "Scripted engine", "Optional Claude API"],
+    href: "/demos/ai-assistant",
   },
   {
     slug: "crm-inventory",
@@ -166,6 +167,7 @@ export const demos = [
     status: "Interactive demo",
     sample: "Harbor Auto Parts (fictional)",
     stack: ["React", "TypeScript", "SVG charts"],
+    href: "/our-work#crm-inventory",
   },
   {
     slug: "workshop-website",
@@ -175,6 +177,7 @@ export const demos = [
     status: "Interactive demo",
     sample: "Ridgeway Motors (fictional)",
     stack: ["Next.js", "React", "Tailwind CSS"],
+    href: "/our-work#workshop-website",
   },
 ];
 

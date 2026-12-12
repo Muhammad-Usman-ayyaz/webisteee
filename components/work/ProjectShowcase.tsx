@@ -158,7 +158,7 @@ export default function ProjectShowcase() {
                     ))}
                   </ul>
                   <Link
-                    href={`/our-work#${d.slug}`}
+                    href={d.href}
                     className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-brand-ink"
                   >
                     Try the demo <Arrow className="transition-transform group-hover:translate-x-1" />

@@ -1,13 +1,27 @@
 "use client";
 
 import { useState } from "react";
+import Button from "../Button";
 import ChatDemo from "./ChatDemo";
 import DashboardDemo from "./DashboardDemo";
 import WorkshopDemo from "./WorkshopDemo";
 
 const TABS = [
   { id: "crm", label: "CRM and inventory", Demo: DashboardDemo },
-  { id: "ai", label: "AI assistant", Demo: () => <div className="mx-auto max-w-xl"><ChatDemo /></div> },
+  {
+    id: "ai",
+    label: "AI assistant",
+    Demo: () => (
+      <div className="mx-auto max-w-xl">
+        <ChatDemo />
+        <div className="mt-6 flex justify-center">
+          <Button href="/demos/ai-assistant" size="md" variant="quiet" arrow>
+            Try the full demo
+          </Button>
+        </div>
+      </div>
+    ),
+  },
   { id: "booking", label: "Booking website", Demo: WorkshopDemo },
 ];
 

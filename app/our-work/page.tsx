@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Button from "@/components/Button";
 import { Badge, CtaBand, PageHero, Section } from "@/components/Page";
 import ChatDemo from "@/components/demos/ChatDemo";
 import DashboardDemo from "@/components/demos/DashboardDemo";
@@ -82,6 +83,13 @@ export default function OurWorkPage() {
                     </dd>
                   </div>
                 </dl>
+                {d.href.startsWith("/demos/") && (
+                  <div className="mt-8">
+                    <Button href={d.href} size="md" arrow>
+                      Try the demo
+                    </Button>
+                  </div>
+                )}
               </div>
               <div data-reveal className={d.slug === "ai-assistant" ? "mx-auto w-full max-w-xl" : ""}>
                 {demoFor[d.slug]}

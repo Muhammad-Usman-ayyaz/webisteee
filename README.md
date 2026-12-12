@@ -20,7 +20,13 @@ The 3D hero is `components/hero/HeroScene.tsx` (three.js, loaded lazily).
 - Confirm the wording about location on the About page.
 - The forms open the visitor's email app. Replace with a real form service when ready.
 - The three concept demos (AI assistant, CRM/inventory, workshop booking) are interactive and run in the browser
-  with fictional sample data (`lib/demo-data.ts`). The AI demo uses scripted answers, not a live AI model.
+  with fictional sample data (`lib/demo-data.ts`).
+- AI assistant demo: full page at `/demos/ai-assistant`. The sample clinic lives in `lib/demo-clinic.ts`
+  (copy it to demo another industry); the free scripted engine and booking flow are in `lib/assistant-engine.ts`.
+  Optional AI mode: set `ANTHROPIC_API_KEY` on the server (and optionally `ANTHROPIC_MODEL`, default
+  `claude-opus-5-5`). Free-text questions then go to `app/api/assistant/route.ts`, which answers only from the
+  clinic data, uses low effort and short replies, and rate-limits each IP (8 a minute, 60 a day, per server
+  instance). Without the key, or if the API fails, the scripted engine answers. The key is never sent to the browser.
 - Add real team information to the About page when ready (none is shown yet).
 
 ## Deploy

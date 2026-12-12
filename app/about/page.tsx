@@ -62,9 +62,8 @@ export default function AboutPage() {
       <Section tone="light" eyebrow="Location" title="Where we are">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
           <p data-reveal className="max-w-xl text-lg text-muted">
-            {/* TODO: confirm the exact wording about location before launch. */}
-            We are a remote team based in Pakistan, working with clients in different time zones. We agree meeting times
-            that suit you and keep work visible so you always know where a project stands.
+            We&apos;re a remote team working with clients across time zones. We agree meeting times that suit you and keep
+            work visible, so you always know where a project stands.
           </p>
           <div data-reveal className="rounded-xl border border-line bg-raised p-6 shadow-[0_12px_32px_-16px_rgba(15,23,42,0.15)]">
             <ul className="space-y-4 text-[15px]">
