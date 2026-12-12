@@ -1,0 +1,48 @@
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/inter";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: #0a0c0f;
+  --surface-raised: #14181d;
+  --ink: #f2f4ef;
+  --ink-muted: #9ba4ae;
+  --line: #252b33;
+  --brand: #c5f02c;
+  --on-brand: #0a0c0f;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: "Inter Variable", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Space Grotesk Variable", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.dot-grid {
+  background-image: radial-gradient(var(--line) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
