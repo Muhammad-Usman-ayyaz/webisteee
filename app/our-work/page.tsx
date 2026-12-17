@@ -31,8 +31,8 @@ export default function OurWorkPage() {
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {[
             ["Client work", "Real projects for real clients, shown with permission.", "None listed yet", false],
-            ["Internal projects", "Tools we build and use ourselves.", "None listed yet", false],
-            ["Concept demos", "Built with sample data to show the idea.", "Everything below", true],
+            ["Internal projects", "Tools we build and use ourselves.", "PharmaFlow, below", true],
+            ["Concept demos", "Built with sample data to show the idea.", "Listed after it", true],
           ].map(([t, d, n, on]) => (
             <li
               key={t as string}
@@ -48,6 +48,64 @@ export default function OurWorkPage() {
           ))}
         </ul>
       </Section>
+
+      <section id="pharmaflow" className="relative scroll-mt-20 border-t border-line">
+        <div className="mx-auto max-w-page px-5 py-20 md:px-8 md:py-24">
+          <div data-reveal className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+            <div>
+              <div className="flex flex-wrap gap-2">
+                <Badge tone="default">Internal project</Badge>
+                <Badge tone="live">Live demo</Badge>
+              </div>
+              <h2 className="mt-5 text-3xl font-semibold md:text-4xl">PharmaFlow</h2>
+              <p className="mt-2 text-sm text-muted">Sales, orders and field-team software for a pharmaceutical distributor. The public demo uses invented data.</p>
+              <dl className="mt-7 space-y-5">
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">The problem</dt>
+                  <dd className="mt-1.5 text-[15px]">Orders, payments, returns and field visits live in separate sheets and chats, so managers cannot see where the business stands.</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">What it does</dt>
+                  <dd className="mt-1.5 text-[15px]">Three connected portals with role-based access: orders and sales, finance and payments, returns and claims, field-team visits on a map, and notifications. A built-in assistant answers questions about the user&apos;s own data, read-only.</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Built with</dt>
+                  <dd className="mt-2 flex flex-wrap gap-1.5">
+                    {["React", "NestJS", "PostgreSQL", "Prisma", "Leaflet"].map((t) => (
+                      <span key={t} className="rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted">{t}</span>
+                    ))}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div className="rounded-xl border border-line bg-raised/40 p-6 md:p-8">
+              <h3 className="font-semibold">Try the three portals</h3>
+              <p className="mt-2 text-sm text-muted">
+                Each login page has a demo logins panel, so you can sign in as a salesperson, a manager, an admin or a pharmacy. The demo server sleeps when idle, so the first page can take up to a minute to load.
+              </p>
+              <ul className="mt-6 space-y-3">
+                {[
+                  ["Employee web portal", "Orders, field visits, alerts and the assistant.", "https://pharmaflow-demo-web.vercel.app"],
+                  ["Management portal", "Companies, products, finance and team setup.", "https://pharmaflow-demo-management.vercel.app"],
+                  ["Pharmacy portal", "What a customer pharmacy sees.", "https://pharmaflow-demo-client.vercel.app"],
+                ].map(([t, d, href]) => (
+                  <li key={href}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block rounded-lg border border-line p-4 transition-colors hover:border-brand/50"
+                    >
+                      <span className="font-semibold">{t}</span>
+                      <span className="mt-1 block text-sm text-muted">{d}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {demos.map((d, i) => (
         <section
