@@ -104,7 +104,10 @@ export default function ProjectShowcase() {
     return () => mm.revert();
   }, []);
 
+  // The outer div is owned by React. GSAP wraps the pinned <section> in a pin-spacer inside it,
+  // so React can still remove everything cleanly when you navigate away from the page.
   return (
+    <div>
     <section ref={sectionRef} className="relative overflow-hidden border-y border-line bg-gradient-to-b from-sunken to-surface lg:h-screen">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/4 top-1/3 h-[30rem] w-[30rem] rounded-full bg-brand/15 blur-[120px]" />
@@ -179,5 +182,6 @@ export default function ProjectShowcase() {
         </div>
       </div>
     </section>
+    </div>
   );
 }
