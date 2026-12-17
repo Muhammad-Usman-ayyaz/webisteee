@@ -22,7 +22,7 @@ export function Arrow({ className = "" }: { className?: string }) {
 export const buttonStyles = {
   base: "group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-semibold transition-all duration-300 ease-out focus-visible:outline-offset-4",
   primary:
-    "bg-brand text-on-brand shadow-[0_0_0_1px_rgba(124,196,255,0.35)_inset,0_10px_30px_-10px_rgba(37,99,235,0.9)] hover:shadow-[0_0_0_1px_rgba(124,196,255,0.6)_inset,0_14px_40px_-10px_rgba(34,211,238,0.7)] hover:bg-[#2b6cf5]",
+    "bg-brand text-on-brand shadow-[0_0_0_1px_rgba(10,12,15,0.15)_inset,0_10px_30px_-10px_rgba(197,240,44,0.55)] hover:shadow-[0_0_0_1px_rgba(10,12,15,0.2)_inset,0_14px_40px_-10px_rgba(197,240,44,0.75)] hover:bg-[#d4ff3f]",
   quiet: "border border-line-strong bg-white/[0.03] text-ink hover:border-brand-ink/60 hover:bg-white/[0.06]",
   ghost: "text-ink hover:text-brand-ink",
   md: "px-5 py-2.5 text-[15px]",

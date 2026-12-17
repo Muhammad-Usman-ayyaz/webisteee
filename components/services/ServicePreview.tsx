@@ -17,7 +17,7 @@ export default function ServicePreview({ kind }: { kind: ServiceIcon }) {
               <div className="h-3 w-3/5 rounded bg-white/80" />
               <div className="h-2 w-full rounded bg-white/15" />
               <div className="h-2 w-5/6 rounded bg-white/15" />
-              <div className="mt-3 inline-block rounded-full bg-brand px-3 py-1 text-[10px] font-semibold text-white">Book now</div>
+              <div className="mt-3 inline-block rounded-full bg-brand px-3 py-1 text-[10px] font-semibold text-on-brand">Book now</div>
             </div>
             <div className="rounded-md bg-gradient-to-br from-brand/40 to-accent/30" />
           </div>
@@ -31,11 +31,11 @@ export default function ServicePreview({ kind }: { kind: ServiceIcon }) {
       {kind === "ai" && (
         <div className="relative space-y-2.5 text-[12px]">
           <p className="w-fit max-w-[80%] rounded-md rounded-tl-sm bg-white/[0.07] px-3 py-2">Are you open on Saturday?</p>
-          <p className="ml-auto w-fit max-w-[80%] rounded-md rounded-tr-sm bg-brand px-3 py-2 text-white">
+          <p className="ml-auto w-fit max-w-[80%] rounded-md rounded-tr-sm bg-brand px-3 py-2 text-on-brand">
             Yes, 9:00 to 14:00. Would you like me to book a time?
           </p>
           <p className="w-fit max-w-[80%] rounded-md rounded-tl-sm bg-white/[0.07] px-3 py-2">11:00 please</p>
-          <p className="ml-auto flex w-fit items-center gap-2 rounded-md rounded-tr-sm bg-brand px-3 py-2 text-white">
+          <p className="ml-auto flex w-fit items-center gap-2 rounded-md rounded-tr-sm bg-brand px-3 py-2 text-on-brand">
             <svg viewBox="0 0 16 16" width="12" height="12"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
             Booked for Saturday 11:00
           </p>
@@ -86,7 +86,7 @@ export default function ServicePreview({ kind }: { kind: ServiceIcon }) {
           ))}
           <div className="col-span-3 mt-1 flex items-center justify-between rounded-md border border-line bg-raised px-3 py-2.5">
             <span>Cart · 2 items</span>
-            <span className="rounded-full bg-brand px-3 py-1 text-[10px] font-semibold text-white">Checkout</span>
+            <span className="rounded-full bg-brand px-3 py-1 text-[10px] font-semibold text-on-brand">Checkout</span>
           </div>
         </div>
       )}

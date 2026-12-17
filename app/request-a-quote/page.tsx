@@ -18,7 +18,7 @@ export default function QuotePage() {
       />
       <section className="relative">
         <div className="mx-auto max-w-4xl px-5 py-16 md:px-8 md:py-24">
-          <div data-reveal className="rounded-xl border border-line bg-gradient-to-b from-raised/70 to-raised/20 p-6 shadow-[0_40px_120px_-60px_rgba(37,99,235,0.6)] md:p-10">
+          <div data-reveal className="rounded-xl border border-line bg-gradient-to-b from-raised/70 to-raised/20 p-6 shadow-[0_40px_120px_-60px_rgba(197,240,44,0.6)] md:p-10">
             <EnquiryForm mode="quote" />
           </div>
         </div>

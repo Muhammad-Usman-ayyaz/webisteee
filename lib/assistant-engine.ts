@@ -546,52 +546,96 @@ export function respond(biz: DemoBusiness, state: FlowState, input: string, now:
     return { state, reply: handoff(biz), unknown: true };
   }
 
-  // Price questions about a specific treatment answer for that treatment.
-  const m = top.m;
+  // Answers a single matched topic, as a plain reply (no booking-flow resume wrapper).
   const priceScore = scores.find((x) => x.m.kind === "prices")!.s;
-  if (svcMatch && svcMatch.s >= 2 && (m.kind === "prices" || m.kind === "service" || m.kind === "services")) {
-    return resume(serviceReply(biz, svcById((svcMatch.m as { id: string }).id)));
+  function answerForMatch(m: Match): BotReply {
+    if (svcMatch && svcMatch.s >= 2 && (m.kind === "prices" || m.kind === "service" || m.kind === "services")) {
+      return serviceReply(biz, svcById((svcMatch.m as { id: string }).id));
+    }
+    switch (m.kind) {
+      case "faq": {
+        const f = biz.faqs.find((x) => x.id === m.id)!;
+        const extra: Chip[] =
+          f.id === "emergencies" ? [{ label: "Book an emergency slot", value: "book:emergency" }]
+          : f.id === "first-visit" ? [{ label: "Book a check-up", value: "book:checkup" }]
+          : f.id === "insurance" ? [{ label: "Prices", value: "Prices" }]
+          : [];
+        return { text: f.answer, chips: [...extra, { label: "Book an appointment", value: "book" }].slice(0, 2) };
+      }
+      case "prices":
+      case "services":
+        return {
+          text: priceScore >= 2 ? "Here's our sample price list. The dentist confirms any treatment price with you before starting." : "These are the treatments we offer:",
+          card: { type: "prices" },
+          chips: [{ label: "Book an appointment", value: "book" }],
+        };
+      case "hours":
+      case "when":
+        return hoursReply(biz, text, tokens, now);
+      case "location":
+        return {
+          text: `We're at ${biz.address}. There's free patient parking behind the building.`,
+          chips: [{ label: "Opening hours", value: "Opening hours" }, { label: "Book an appointment", value: "book" }],
+        };
+      case "contact":
+        return {
+          text: `You can call reception on ${biz.phone} during opening hours, or email ${biz.email}. Or leave your number and the team will call you back.`,
+          chips: [{ label: "Leave my number", value: "callback" }, { label: "Opening hours", value: "Opening hours" }],
+        };
+      case "thanks":
+        return { text: "You're welcome! Is there anything else I can help with?", chips: MENU_CHIPS };
+      case "service":
+        return serviceReply(biz, svcById(m.id));
+      case "book":
+        return askService(biz);
+      default:
+        return handoff(biz);
+    }
   }
 
-  switch (m.kind) {
-    case "faq": {
-      const f = biz.faqs.find((x) => x.id === m.id)!;
-      const extra: Chip[] =
-        f.id === "emergencies" ? [{ label: "Book an emergency slot", value: "book:emergency" }]
-        : f.id === "first-visit" ? [{ label: "Book a check-up", value: "book:checkup" }]
-        : f.id === "insurance" ? [{ label: "Prices", value: "Prices" }]
-        : [];
-      return resume({ text: f.answer, chips: [...extra, { label: "Book an appointment", value: "book" }].slice(0, 2) });
-    }
-    case "prices":
-    case "services":
-      return resume({
-        text: priceScore >= 2 ? "Here's our sample price list. The dentist confirms any treatment price with you before starting." : "These are the treatments we offer:",
-        card: { type: "prices" },
-        chips: [{ label: "Book an appointment", value: "book" }],
-      });
-    case "hours":
-    case "when":
-      return resume(hoursReply(biz, text, tokens, now));
-    case "location":
-      return resume({
-        text: `We're at ${biz.address}. There's free patient parking behind the building.`,
-        chips: [{ label: "Opening hours", value: "Opening hours" }, { label: "Book an appointment", value: "book" }],
-      });
-    case "contact":
-      return resume({
-        text: `You can call reception on ${biz.phone} during opening hours, or email ${biz.email}. Or leave your number and the team will call you back.`,
-        chips: [{ label: "Leave my number", value: "callback" }, { label: "Opening hours", value: "Opening hours" }],
-      });
-    case "thanks":
-      return resume({ text: "You're welcome! Is there anything else I can help with?", chips: MENU_CHIPS });
-    case "service":
-      return resume(serviceReply(biz, svcById(m.id)));
-    case "book":
-      return { state: { step: "service" }, reply: askService(biz) };
-    default:
-      return { state, reply: handoff(biz), unknown: true };
+  // Which "bucket" a match belongs to, so two keyword hits for the same topic (e.g. "prices"
+  // and a specific service) don't get answered twice.
+  function topicBucket(m: Match): string {
+    if (m.kind === "faq") return `faq:${m.id}`;
+    if (m.kind === "service" || m.kind === "prices" || m.kind === "services") return "service-or-prices";
+    if (m.kind === "hours" || m.kind === "when") return "hours";
+    return m.kind;
   }
+
+  const ANSWERABLE = new Set(["faq", "service", "prices", "services", "hours", "when", "location", "contact"]);
+  const m = top.m;
+
+  // A message can ask two or more things at once ("how much is a check up and can I park
+  // there"). Answer every distinct topic that scored highly enough, not just the top one.
+  const seenBuckets = new Set<string>();
+  const topics: Match[] = [];
+  for (const item of [...scores].sort((a, b) => b.s - a.s)) {
+    if (item.s < 2 || !ANSWERABLE.has(item.m.kind)) continue;
+    const bucket = topicBucket(item.m);
+    if (seenBuckets.has(bucket)) continue;
+    seenBuckets.add(bucket);
+    topics.push(item.m);
+    if (topics.length >= 3) break;
+  }
+
+  if (topics.length > 1) {
+    const parts = topics.map(answerForMatch);
+    const chips: Chip[] = [];
+    const seenChips = new Set<string>();
+    for (const p of parts) {
+      for (const c of p.chips ?? []) {
+        const key = c.value + c.label;
+        if (!seenChips.has(key)) {
+          seenChips.add(key);
+          chips.push(c);
+        }
+      }
+    }
+    const card = parts.find((p) => p.card)?.card;
+    return resume({ text: parts.map((p) => p.text).join("\n\n"), chips: chips.slice(0, 4), card });
+  }
+
+  return resume(answerForMatch(m));
 }
 
 export function serviceById(biz: DemoBusiness, id: string) {

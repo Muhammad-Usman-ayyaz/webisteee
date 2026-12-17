@@ -37,7 +37,7 @@ function checkAi() {
 }
 
 type Size = "compact" | "default" | "tall";
-const HEIGHTS: Record<Size, string> = { compact: "h-[360px]", default: "h-[440px]", tall: "h-[min(560px,62vh)] min-h-[420px]" };
+const HEIGHTS: Record<Size, string> = { compact: "h-[360px]", default: "h-[440px]", tall: "h-[min(680px,72vh)] min-h-[460px]" };
 
 export default function ChatDemo({ compact = false, size }: { compact?: boolean; size?: Size }) {
   const height = HEIGHTS[size ?? (compact ? "compact" : "default")];
@@ -159,10 +159,10 @@ export default function ChatDemo({ compact = false, size }: { compact?: boolean;
     flow.step === "name" ? "Type your name…" : flow.step === "phone" ? "Type your phone number…" : "Ask a question…";
 
   return (
-    <div className="theme-dark flex h-full flex-col overflow-hidden rounded-xl border border-line-strong bg-[#0b1224] text-ink shadow-[0_40px_120px_-40px_rgba(37,99,235,0.55)]">
+    <div className="theme-dark flex h-full flex-col overflow-hidden rounded-xl border border-line-strong bg-[#0e1013] text-ink shadow-[0_40px_120px_-40px_rgba(197,240,44,0.55)]">
       {/* Header */}
       <div className="flex items-center gap-3 border-b border-white/[0.08] bg-[#0e1730] px-4 py-3">
-        <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand to-accent text-xs font-bold text-white">
+        <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand to-accent text-xs font-bold text-on-brand">
           {biz.initials}
           <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[#0e1730] bg-emerald-400" aria-hidden="true" />
         </span>
@@ -202,7 +202,7 @@ export default function ChatDemo({ compact = false, size }: { compact?: boolean;
                 <div className={`flex ${m.from === "user" ? "justify-end" : "justify-start"}`}>
                   <div
                     className={`max-w-[88%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-[14px] leading-relaxed ${
-                      m.from === "user" ? "rounded-br-md bg-brand text-white" : "rounded-bl-md bg-white/[0.07] text-ink"
+                      m.from === "user" ? "rounded-br-md bg-brand text-on-brand" : "rounded-bl-md bg-white/[0.07] text-ink"
                     }`}
                   >
                     {m.from === "bot" && m.handover && (
@@ -316,7 +316,7 @@ export default function ChatDemo({ compact = false, size }: { compact?: boolean;
             type="submit"
             disabled={busy || !input.trim()}
             aria-label="Send"
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand text-white transition-all hover:bg-[#2b6cf5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand text-on-brand transition-all hover:bg-[#d4ff3f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40"
           >
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
               <path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />

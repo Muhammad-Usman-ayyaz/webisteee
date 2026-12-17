@@ -52,7 +52,7 @@ export default function ProcessTimeline() {
           className="group relative grid grid-cols-[48px_1fr] gap-4 rounded-xl p-0 md:grid-cols-[56px_1fr] md:gap-6"
         >
           <span
-            className="relative z-10 grid h-12 w-12 place-items-center rounded-full border border-line-strong bg-surface font-mono text-sm text-muted transition-all duration-500 group-data-[on=true]:border-accent/60 group-data-[on=true]:text-accent group-data-[on=true]:shadow-[0_0_0_6px_rgba(34,211,238,0.08),0_0_30px_-4px_rgba(34,211,238,0.6)] md:h-14 md:w-14"
+            className="relative z-10 grid h-12 w-12 place-items-center rounded-full border border-line-strong bg-surface font-mono text-sm text-muted transition-all duration-500 group-data-[on=true]:border-accent/60 group-data-[on=true]:text-accent group-data-[on=true]:shadow-[0_0_0_6px_rgba(197,240,44,0.08),0_0_30px_-4px_rgba(197,240,44,0.6)] md:h-14 md:w-14"
           >
             0{i + 1}
           </span>

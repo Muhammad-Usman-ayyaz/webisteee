@@ -26,7 +26,7 @@ export default function ContactPage() {
       />
       <section className="relative">
         <div className="mx-auto grid grid-cols-1 max-w-page gap-10 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[1.4fr_0.9fr] lg:gap-14">
-          <div data-reveal className="rounded-xl border border-line bg-gradient-to-b from-raised/70 to-raised/20 p-6 shadow-[0_40px_120px_-60px_rgba(37,99,235,0.6)] md:p-10">
+          <div data-reveal className="rounded-xl border border-line bg-gradient-to-b from-raised/70 to-raised/20 p-6 shadow-[0_40px_120px_-60px_rgba(197,240,44,0.6)] md:p-10">
             <h2 className="mb-8 text-2xl font-semibold">Send us a message</h2>
             <EnquiryForm mode="contact" />
           </div>

@@ -16,10 +16,10 @@ const config: Config = {
         "brand-ink": "rgb(var(--brand-ink) / <alpha-value>)",
         accent: "rgb(var(--accent) / <alpha-value>)",
         "on-brand": "rgb(var(--on-brand) / <alpha-value>)",
-        navy: { DEFAULT: "#080D1B", 2: "#111B32" },
+        navy: { DEFAULT: "#0A0C0F", 2: "#14181D" },
       },
       fontFamily: {
-        display: ['"Inter Variable"', "system-ui", "sans-serif"],
+        display: ['"Space Grotesk Variable"', '"Inter Variable"', "system-ui", "sans-serif"],
         sans: ['"Inter Variable"', "system-ui", "sans-serif"],
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },

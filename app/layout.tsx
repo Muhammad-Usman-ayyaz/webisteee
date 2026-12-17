@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MotionLayer from "@/components/motion/MotionLayer";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://larus-website.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kova-lab.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080D1B",
+  themeColor: "#0A0C0F",
   colorScheme: "dark",
 };
 

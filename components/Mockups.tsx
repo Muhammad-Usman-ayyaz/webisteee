@@ -5,18 +5,18 @@ export function ChatMockup() {
   return (
     <div className="space-y-2.5 p-4 pt-10 text-[12px]" aria-hidden="true">
       <div className="mb-4 flex items-center gap-2 border-b border-white/[0.08] pb-3">
-        <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-brand to-accent text-[9px] font-bold text-white">BD</span>
+        <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-brand to-accent text-[9px] font-bold text-on-brand">BD</span>
         <div>
           <div className="text-[12px] font-semibold">Brightsmile Dental</div>
           <div className="text-[10px] text-emerald-300">Assistant · online</div>
         </div>
       </div>
       <div className="w-fit max-w-[80%] rounded-2xl rounded-bl-md bg-white/[0.07] px-3 py-2">Hi! Can I book a check-up for Thursday?</div>
-      <div className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-md bg-brand px-3 py-2 text-white">
+      <div className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-md bg-brand px-3 py-2 text-on-brand">
         Yes, Thursday has 10:30 and 15:00 free. Which suits you?
       </div>
       <div className="w-fit max-w-[80%] rounded-2xl rounded-bl-md bg-white/[0.07] px-3 py-2">10:30 please.</div>
-      <div className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-md bg-brand px-3 py-2 text-white">
+      <div className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-md bg-brand px-3 py-2 text-on-brand">
         Booked. A reminder will be sent the day before.
       </div>
       <div className="flex gap-1.5 pt-2">
@@ -80,7 +80,7 @@ export function SiteMockup() {
     <div className="text-[12px]" aria-hidden="true">
       <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2.5">
         <span className="font-semibold">Ridgeway Motors</span>
-        <span className="rounded-full bg-brand px-2.5 py-1 text-[10px] font-semibold text-white">Book a service</span>
+        <span className="rounded-full bg-brand px-2.5 py-1 text-[10px] font-semibold text-on-brand">Book a service</span>
       </div>
       <div className="grid grid-cols-1 gap-4 p-5 sm:grid-cols-[1.2fr_1fr]">
         <div className="space-y-3">

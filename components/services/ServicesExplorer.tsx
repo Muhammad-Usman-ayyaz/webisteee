@@ -46,7 +46,7 @@ export default function ServicesExplorer() {
               onMouseEnter={() => window.matchMedia("(pointer: fine)").matches && setActive(i)}
               onKeyDown={(e) => onKey(e, i)}
               className={`group relative flex shrink-0 items-center gap-4 rounded-lg border px-4 py-3 text-left transition-all duration-300 lg:px-5 lg:py-4 ${
-                on ? "border-line-strong bg-raised/80 shadow-[0_10px_40px_-20px_rgba(37,99,235,0.8)]" : "border-transparent hover:bg-white/[0.03]"
+                on ? "border-line-strong bg-raised/80 shadow-[0_10px_40px_-20px_rgba(197,240,44,0.8)]" : "border-transparent hover:bg-white/[0.03]"
               }`}
             >
               <span

@@ -24,7 +24,7 @@ export function BrowserFrame({
 }) {
   return (
     <div
-      className={`theme-dark overflow-hidden rounded-xl border border-line-strong bg-[#0b1224] shadow-[0_40px_120px_-40px_rgba(37,99,235,0.55),0_0_0_1px_rgba(255,255,255,0.03)_inset] ${className}`}
+      className={`theme-dark overflow-hidden rounded-xl border border-line-strong bg-[#0e1013] shadow-[0_40px_120px_-40px_rgba(197,240,44,0.55),0_0_0_1px_rgba(255,255,255,0.03)_inset] ${className}`}
     >
       <div className="flex items-center gap-3 border-b border-white/[0.08] bg-[#0e1730] px-4 py-2.5">
         <div className="flex gap-1.5" aria-hidden="true">
@@ -49,10 +49,10 @@ export function BrowserFrame({
 export function PhoneFrame({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <div
-      className={`theme-dark relative rounded-[2.4rem] border border-white/15 bg-[#05080f] p-2.5 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.04)_inset] ${className}`}
+      className={`theme-dark relative rounded-[2.4rem] border border-white/15 bg-[#07090b] p-2.5 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.04)_inset] ${className}`}
     >
       <div className="absolute left-1/2 top-4 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-black" aria-hidden="true" />
-      <div className="overflow-hidden rounded-[1.9rem] bg-[#0b1224]">{children}</div>
+      <div className="overflow-hidden rounded-[1.9rem] bg-[#0e1013]">{children}</div>
     </div>
   );
 }
@@ -60,8 +60,8 @@ export function PhoneFrame({ children, className = "" }: { children: React.React
 export function LaptopFrame({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <div className={`theme-dark ${className}`}>
-      <div className="rounded-t-[1.1rem] border border-white/15 bg-[#05080f] p-2 pb-0 shadow-[0_40px_120px_-40px_rgba(37,99,235,0.5)]">
-        <div className="overflow-hidden rounded-t-lg border-x border-t border-white/[0.06] bg-[#0b1224]">{children}</div>
+      <div className="rounded-t-[1.1rem] border border-white/15 bg-[#07090b] p-2 pb-0 shadow-[0_40px_120px_-40px_rgba(197,240,44,0.5)]">
+        <div className="overflow-hidden rounded-t-lg border-x border-t border-white/[0.06] bg-[#0e1013]">{children}</div>
       </div>
       <div className="relative mx-[-4%] h-3.5 rounded-b-xl bg-gradient-to-b from-[#2a3550] to-[#121a2e]" aria-hidden="true">
         <span className="absolute left-1/2 top-0 h-1.5 w-20 -translate-x-1/2 rounded-b-md bg-black/40" />

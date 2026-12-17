@@ -45,7 +45,7 @@ const visuals: Record<string, React.ReactNode> = {
       <PhoneFrame className="absolute -bottom-2 right-0 hidden w-[150px] sm:block">
         <div className="space-y-2 p-3 pt-9 text-[10px]" aria-hidden="true">
           <div className="text-[13px] font-semibold leading-tight">Honest repairs. Booked in a minute.</div>
-          <div className="rounded-full bg-brand py-1.5 text-center font-semibold text-white">Book a service</div>
+          <div className="rounded-full bg-brand py-1.5 text-center font-semibold text-on-brand">Book a service</div>
           {["Full service", "Brake check", "Tyres"].map((s) => (
             <div key={s} className="rounded bg-white/[0.06] px-2 py-1.5">{s}</div>
           ))}

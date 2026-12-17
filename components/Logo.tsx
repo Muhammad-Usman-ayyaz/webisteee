@@ -1,23 +1,17 @@
 import Link from "next/link";
 import { brand } from "@/lib/brand";
 
-/** Brand mark: an abstract gull in flight (Larus is the gull genus). */
+/** Brand mark: the lime logo tile with an angular "K" built from two strokes. */
 export function LogoMark({ size = 34 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 34 34" aria-hidden="true" className="shrink-0">
-      <defs>
-        <linearGradient id="larus-mark" x1="0" y1="0" x2="34" y2="34" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#2563EB" />
-          <stop offset="1" stopColor="#22D3EE" />
-        </linearGradient>
-      </defs>
-      <rect width="34" height="34" rx="9" fill="url(#larus-mark)" />
-      <rect x="0.5" y="0.5" width="33" height="33" rx="8.5" fill="none" stroke="#fff" strokeOpacity="0.25" />
+      <rect width="34" height="34" rx="9" fill="#C5F02C" />
+      <rect x="0.5" y="0.5" width="33" height="33" rx="8.5" fill="none" stroke="#0A0C0F" strokeOpacity="0.08" />
       <path
-        d="M7 20.5c3.4-5.6 6.6-6.4 10-1.6 3.4-4.8 6.6-4 10 1.6"
+        d="M12.5 8.5v17M12.5 17l9-8.5M12.5 17l9 8.5"
         fill="none"
-        stroke="#F8FAFC"
-        strokeWidth="2.6"
+        stroke="#0A0C0F"
+        strokeWidth="2.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       />

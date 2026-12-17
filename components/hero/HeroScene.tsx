@@ -57,9 +57,9 @@ export default function HeroScene({ className = "" }: { className?: string }) {
         return t;
       })();
 
-      const blue = new THREE.Color("#2563EB");
-      const cyan = new THREE.Color("#22D3EE");
-      const white = new THREE.Color("#F8FAFC");
+      const blue = new THREE.Color("#5C7A00");
+      const cyan = new THREE.Color("#C5F02C");
+      const white = new THREE.Color("#F2F4EF");
 
       // 1. Node sphere (Fibonacci distribution) with a little organic displacement.
       const N = small ? 260 : 420;
@@ -148,7 +148,7 @@ export default function HeroScene({ className = "" }: { className?: string }) {
       const ringMat = new THREE.PointsMaterial({
         size: 0.03,
         map: sprite,
-        color: new THREE.Color("#7CC4FF"),
+        color: new THREE.Color("#DDF49A"),
         transparent: true,
         opacity: 0,
         depthWrite: false,
@@ -250,7 +250,7 @@ export default function HeroScene({ className = "" }: { className?: string }) {
       {/* CSS glow: visible immediately, and the fallback when WebGL is unavailable. */}
       <div
         aria-hidden="true"
-        className="absolute inset-[12%] rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.55),rgba(34,211,238,0.12)_60%,transparent)] blur-2xl"
+        className="absolute inset-[12%] rounded-full bg-[radial-gradient(closest-side,rgba(197,240,44,0.55),rgba(197,240,44,0.12)_60%,transparent)] blur-2xl"
       />
       <div
         ref={hostRef}

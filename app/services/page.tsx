@@ -84,7 +84,7 @@ export default function ServicesPage() {
                   )}
                 </div>
                 <div data-reveal className="relative">
-                  <div aria-hidden="true" className="absolute inset-0 rounded-[2rem] md:-inset-6 bg-[radial-gradient(closest-side,rgba(37,99,235,0.18),transparent)]" />
+                  <div aria-hidden="true" className="absolute inset-0 rounded-[2rem] md:-inset-6 bg-[radial-gradient(closest-side,rgba(197,240,44,0.18),transparent)]" />
                   <div className="relative">
                     <ServicePreview kind={s.icon} />
                   </div>

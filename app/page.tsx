@@ -18,8 +18,8 @@ export default function Home() {
 
       <Section
         eyebrow="Services"
-        title="Problems we fix"
-        lead="Start with the problem. The tool comes second."
+        title="Three things we focus on"
+        lead="Websites, AI assistants and business systems (CRM, stock, booking). Everything else below is also available."
       >
         <ServicesExplorer />
         <p data-reveal className="mt-10 max-w-2xl text-sm text-muted">
@@ -40,7 +40,7 @@ export default function Home() {
         lead="Click around. These run in your browser with fictional businesses and sample data, so you can see how the tools behave before you decide."
         className="overflow-hidden"
       >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[60%] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(37,99,235,0.10),transparent)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[60%] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(197,240,44,0.10),transparent)]" />
         <div data-reveal className="relative">
           <DemoSwitcher />
         </div>
@@ -87,14 +87,14 @@ export default function Home() {
         </div>
       </section>
 
-      <Section tone="light" eyebrow="Why Larus" title="Why work with us">
+      <Section tone="light" eyebrow="Why Kova Lab" title="Why work with us">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {[
             ["Fixed scope, written down", "You see what is included, what is not, and the price, before any work starts.", "M5 4h10l4 4v12H5zM9 12h6M9 16h4"],
             ["A working demo, not just slides", "Look at concept demos of similar tools before you decide.", "M4 5h16v11H4zM9 20h6M12 16v4"],
             ["Support after launch", "Monthly plans cover updates, backups, fixes and small changes.", "M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"],
           ].map(([t, d, icon]) => (
-            <div key={t} data-reveal className="rounded-xl border border-line bg-raised p-7 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.12)] transition-shadow duration-300 hover:shadow-[0_1px_2px_rgba(15,23,42,0.04),0_24px_48px_-20px_rgba(37,99,235,0.25)]">
+            <div key={t} data-reveal className="rounded-xl border border-line bg-raised p-7 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.12)] transition-shadow duration-300 hover:shadow-[0_1px_2px_rgba(15,23,42,0.04),0_24px_48px_-20px_rgba(197,240,44,0.25)]">
               <span className="grid h-11 w-11 place-items-center rounded-md bg-brand/10 text-brand-ink">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d={icon} />

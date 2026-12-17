@@ -14,7 +14,7 @@ import { demoClinic } from "@/lib/demo-clinic";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const MODEL = process.env.ANTHROPIC_MODEL || "claude-opus-5-5";
+const MODEL = process.env.ANTHROPIC_MODEL || "claude-haiku-5-5";
 const HANDOFF = "HANDOFF";
 
 const SYSTEM = `You are the website chat assistant for a fictional sample dental clinic, shown as a demo.

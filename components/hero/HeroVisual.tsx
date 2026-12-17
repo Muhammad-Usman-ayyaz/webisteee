@@ -49,12 +49,12 @@ export default function HeroVisual() {
       <div data-depth="34" className="absolute left-0 top-[9%] w-[54%] max-w-[260px] sm:left-[-2%]">
         <div className="glass animate-float rounded-lg p-3.5 text-[12px] [animation-delay:-2s]">
           <div className="mb-2.5 flex items-center gap-2 text-[11px] text-muted">
-            <span className="grid h-5 w-5 place-items-center rounded-full bg-gradient-to-br from-brand to-accent text-[9px] font-bold text-white">AI</span>
+            <span className="grid h-5 w-5 place-items-center rounded-full bg-gradient-to-br from-brand to-accent text-[9px] font-bold text-on-brand">AI</span>
             Clinic assistant
             <span className="ml-auto h-1.5 w-1.5 rounded-full bg-emerald-400" />
           </div>
           <p className="rounded-md rounded-tl-sm bg-white/[0.06] px-2.5 py-2 leading-snug">Can I book a check-up on Thursday?</p>
-          <p className="ml-6 mt-2 rounded-md rounded-tr-sm bg-brand px-2.5 py-2 leading-snug text-white">
+          <p className="ml-6 mt-2 rounded-md rounded-tr-sm bg-brand px-2.5 py-2 leading-snug text-on-brand">
             Thursday has 10:30 and 15:00 free. Which suits you?
           </p>
           <div className="mt-2 flex gap-1 pl-1">

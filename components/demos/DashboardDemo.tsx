@@ -312,7 +312,7 @@ function Customers({ customers, pay }: { customers: Customer[]; pay: (id: string
             type="button"
             disabled={c.balance === 0}
             onClick={() => pay(c.id)}
-            className="rounded-md bg-brand px-3 py-1.5 text-[12px] font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-40"
+            className="rounded-md bg-brand px-3 py-1.5 text-[12px] font-semibold text-on-brand transition-opacity hover:opacity-90 disabled:opacity-40"
           >
             {c.balance === 0 ? "Paid up" : "Record payment"}
           </button>
@@ -365,12 +365,12 @@ export default function DashboardDemo() {
   };
 
   return (
-    <div className="theme-dark relative overflow-hidden rounded-xl border border-line-strong bg-[#0b1224] text-ink shadow-[0_40px_120px_-40px_rgba(37,99,235,0.55)]">
+    <div className="theme-dark relative overflow-hidden rounded-xl border border-line-strong bg-[#0e1013] text-ink shadow-[0_40px_120px_-40px_rgba(197,240,44,0.55)]">
       <div className="grid grid-cols-1 md:grid-cols-[200px_1fr]">
         {/* Sidebar / top tabs on mobile */}
         <aside className="border-b border-white/[0.08] bg-[#0a1020] p-3 md:border-b-0 md:border-r md:p-4">
           <div className="mb-4 hidden items-center gap-2 md:flex">
-            <span className="grid h-7 w-7 place-items-center rounded-md bg-gradient-to-br from-brand to-accent text-[10px] font-bold text-white">HA</span>
+            <span className="grid h-7 w-7 place-items-center rounded-md bg-gradient-to-br from-brand to-accent text-[10px] font-bold text-on-brand">HA</span>
             <span className="min-w-0">
               <span className="block truncate text-[13px] font-semibold">Harbor Auto Parts</span>
               <span className="block text-[10px] text-muted">Fictional business</span>

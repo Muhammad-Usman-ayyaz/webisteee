@@ -147,7 +147,7 @@ export function CtaBand({ title = "Tell us what is slowing your business down." 
   return (
     <section className="relative overflow-hidden border-t border-line">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-full h-[36rem] w-[72rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.45),transparent)]" />
+        <div className="absolute left-1/2 top-full h-[36rem] w-[72rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(197,240,44,0.45),transparent)]" />
         <div className="bg-grid absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_60%_80%_at_50%_100%,#000,transparent)]" />
       </div>
       <div className="relative mx-auto max-w-page px-5 py-24 text-center md:px-8 md:py-32">

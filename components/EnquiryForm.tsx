@@ -33,7 +33,7 @@ function FieldError({ id, msg }: { id: string; msg?: string }) {
 }
 
 export default function EnquiryForm({ mode }: Props) {
-  const [status, setStatus] = useState<"idle" | "opening" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "opening" | "sent" | "error">("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -44,7 +44,7 @@ export default function EnquiryForm({ mode }: Props) {
     if (touched && formRef.current) setErrors(validate(new FormData(formRef.current)));
   }
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const errs = validate(data);
@@ -69,6 +69,23 @@ export default function EnquiryForm({ mode }: Props) {
     ].filter((l) => l !== "");
     const subject = `${mode === "quote" ? "Quote request" : "Enquiry"} from ${get("name")}`;
     setBody(`Subject: ${subject}\n\n${lines.join("\n")}`);
+
+    if (brand.formspreeId) {
+      setStatus("opening");
+      try {
+        const res = await fetch(`https://formspree.io/f/${brand.formspreeId}`, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: data,
+        });
+        if (res.ok) setStatus("sent");
+        else setStatus("error");
+      } catch {
+        setStatus("error");
+      }
+      return;
+    }
+
     setStatus("opening");
     window.setTimeout(() => {
       window.location.href = `mailto:${brand.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
@@ -94,10 +111,18 @@ export default function EnquiryForm({ mode }: Props) {
             <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
-        <h2 className="mt-5 text-xl font-semibold">Your email app should now be open</h2>
+        <h2 className="mt-5 text-xl font-semibold">
+          {brand.formspreeId ? "Message sent" : "Your email app should now be open"}
+        </h2>
         <p className="mt-2 text-muted">
-          Your message is ready to send to <span className="text-ink">{brand.email}</span>. Press send in your email app to
-          reach us. If nothing opened, copy the message and email it to us directly.
+          {brand.formspreeId ? (
+            <>We&apos;ve got your message and will reply at the email you gave.</>
+          ) : (
+            <>
+              Your message is ready to send to <span className="text-ink">{brand.email}</span>. Press send in your email app
+              to reach us. If nothing opened, copy the message and email it to us directly.
+            </>
+          )}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <button
@@ -117,6 +142,47 @@ export default function EnquiryForm({ mode }: Props) {
             className="rounded-full px-4 py-2 text-sm text-muted transition-colors hover:text-ink"
           >
             Edit or start again
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (status === "error") {
+    return (
+      <div className="animate-fade-up rounded-xl border border-rose-300/25 bg-rose-300/[0.05] p-6 md:p-8" role="alert">
+        <span className="grid h-12 w-12 place-items-center rounded-full bg-rose-400/15 text-rose-300">
+          <svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+            <path d="M8 4.8v3.6M8 10.8v.1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          </svg>
+        </span>
+        <h2 className="mt-5 text-xl font-semibold">That didn&apos;t send</h2>
+        <p className="mt-2 text-muted">
+          Something went wrong submitting the form. Please email us directly at{" "}
+          <a href={`mailto:${brand.email}`} className="text-ink underline decoration-line-strong underline-offset-4">
+            {brand.email}
+          </a>
+          , or copy your message below and send it that way.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={copy}
+            className="rounded-full border border-line-strong px-4 py-2 text-sm font-semibold transition-colors hover:border-accent/50"
+          >
+            {copied ? "Copied" : "Copy message"}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setStatus("idle");
+              setTouched(false);
+              setErrors({});
+            }}
+            className="rounded-full px-4 py-2 text-sm text-muted transition-colors hover:text-ink"
+          >
+            Edit or try again
           </button>
         </div>
       </div>
@@ -207,12 +273,12 @@ export default function EnquiryForm({ mode }: Props) {
         <button
           type="submit"
           disabled={status === "opening"}
-          className="group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-brand px-6 py-3.5 font-semibold text-white shadow-[0_0_0_1px_rgba(124,196,255,0.35)_inset,0_10px_30px_-10px_rgba(37,99,235,0.9)] transition-all hover:bg-[#2b6cf5] disabled:cursor-wait disabled:opacity-80"
+          className="group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-brand px-6 py-3.5 font-semibold text-on-brand shadow-[0_0_0_1px_rgba(10,12,15,0.35)_inset,0_10px_30px_-10px_rgba(197,240,44,0.9)] transition-all hover:bg-[#d4ff3f] disabled:cursor-wait disabled:opacity-80"
         >
           {status === "opening" ? (
             <>
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden="true" />
-              Opening your email app…
+              {brand.formspreeId ? "Sending…" : "Opening your email app…"}
             </>
           ) : mode === "quote" ? (
             "Send quote request"
@@ -221,7 +287,9 @@ export default function EnquiryForm({ mode }: Props) {
           )}
         </button>
         <p className="text-sm text-muted" role="status">
-          Opens your email app with your message ready to send to {brand.email}.
+          {brand.formspreeId
+            ? "Sends your message straight to us."
+            : `Opens your email app with your message ready to send to ${brand.email}.`}
         </p>
       </div>
     </form>

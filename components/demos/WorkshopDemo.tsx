@@ -74,7 +74,7 @@ export default function WorkshopDemo() {
                 <li key={s} className="flex flex-1 items-center gap-2" aria-current={step === i ? "step" : undefined}>
                   <span
                     className={`grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-semibold transition-colors ${
-                      step > i ? "bg-accent text-[#05080f]" : step === i ? "bg-brand text-white" : "bg-white/10 text-muted"
+                      step > i ? "bg-accent text-[#07090b]" : step === i ? "bg-brand text-on-brand" : "bg-white/10 text-muted"
                     }`}
                   >
                     {step > i ? "✓" : i + 1}
@@ -157,7 +157,7 @@ export default function WorkshopDemo() {
                     type="button"
                     disabled={!slot}
                     onClick={() => setStep(2)}
-                    className="rounded-md bg-brand px-4 py-2 text-[12px] font-semibold text-white transition-opacity disabled:opacity-40"
+                    className="rounded-md bg-brand px-4 py-2 text-[12px] font-semibold text-on-brand transition-opacity disabled:opacity-40"
                   >
                     Continue
                   </button>
@@ -183,7 +183,7 @@ export default function WorkshopDemo() {
                   <button type="button" onClick={() => setStep(1)} className="rounded-md px-3 py-2 text-[12px] text-muted hover:text-ink">
                     Back
                   </button>
-                  <button type="button" onClick={() => setStep(3)} className="rounded-md bg-brand px-4 py-2 text-[12px] font-semibold text-white">
+                  <button type="button" onClick={() => setStep(3)} className="rounded-md bg-brand px-4 py-2 text-[12px] font-semibold text-on-brand">
                     Confirm booking
                   </button>
                 </div>

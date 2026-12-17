@@ -74,7 +74,7 @@ export default function Header() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={`transition-[background-color,border-color,backdrop-filter] duration-500 ${
-          solid ? "border-b border-line bg-[#080d1b]/75 backdrop-blur-xl backdrop-saturate-150" : "border-b border-transparent"
+          solid ? "border-b border-line bg-[#0a0c0f]/75 backdrop-blur-xl backdrop-saturate-150" : "border-b border-transparent"
         }`}
       >
         <div className="mx-auto flex h-[68px] max-w-page items-center justify-between gap-6 px-5 md:px-8">
@@ -144,7 +144,7 @@ export default function Header() {
       <div
         id="mobile-menu"
         inert={!open}
-        className={`fixed inset-x-0 bottom-0 top-[68px] overflow-y-auto bg-[#080d1b]/95 backdrop-blur-2xl transition-[opacity,visibility] duration-300 lg:hidden ${
+        className={`fixed inset-x-0 bottom-0 top-[68px] overflow-y-auto bg-[#0a0c0f]/95 backdrop-blur-2xl transition-[opacity,visibility] duration-300 lg:hidden ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
