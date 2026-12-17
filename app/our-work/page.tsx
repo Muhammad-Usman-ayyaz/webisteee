@@ -28,10 +28,11 @@ export default function OurWorkPage() {
       />
 
       <Section eyebrow="Labels" title="How we label our work">
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           {[
-            ["Client work", "Real projects for real clients, shown with permission.", "None listed yet", false],
+            ["Client work", "Real projects for real clients. Names withheld.", "One, below", true],
             ["Internal projects", "Tools we build and use ourselves.", "PharmaFlow, below", true],
+            ["Founder projects", "Things our founders built on their own.", "Three, below", true],
             ["Concept demos", "Built with sample data to show the idea.", "Listed after it", true],
           ].map(([t, d, n, on]) => (
             <li
@@ -104,6 +105,70 @@ export default function OurWorkPage() {
               </ul>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="more-projects" className="relative scroll-mt-20 border-t border-line bg-gradient-to-b from-raised/40 to-surface">
+        <div className="mx-auto max-w-page px-5 py-20 md:px-8 md:py-24">
+          <div data-reveal className="max-w-2xl">
+            <h2 className="text-3xl font-semibold md:text-4xl">More things we have built</h2>
+            <p className="mt-4 text-lg text-muted">
+              Real projects, from a client&apos;s shop to a machine-learning competition. Each is labelled with what it is and where it stands.
+            </p>
+          </div>
+          <ul className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {[
+              {
+                tag: "Client work",
+                title: "Point of sale for a pesticide shop",
+                body: "A desktop app for a pesticide, fertilizer and seed shop: sales, stock by batch and pack size, and a credit ledger (khata) for farmers. It works without internet, keeps its own backups, and runs in English and Urdu. A Windows installer has been built. The client's name is withheld.",
+                stack: ["Electron", "TypeScript", "SQLite", "React"],
+              },
+              {
+                tag: "Founder project",
+                title: "AI resume builder",
+                body: "A resume builder with an ATS checker that scores a resume against a job description, suggests improvements and re-scores it. It has a resume editor, PDF export and a marketing landing page.",
+                stack: ["React", "Express", "FastAPI", "Gemini", "Next.js"],
+                href: "https://github.com/Muhammad-Usman-ayyaz/cvbuilder",
+              },
+              {
+                tag: "Competition",
+                title: "StormCost: predicting storm damage",
+                body: "A machine-learning competition to predict how much property damage a storm will cause, in US dollars. Our two-person team, Zenith, finished 9th on the private leaderboard using blended models.",
+                stack: ["Python", "Machine learning", "Ensembles"],
+              },
+              {
+                tag: "Founder project",
+                title: "Treasure hunt game",
+                body: "A Java treasure-hunt game with illustrated scenes. A small one, and a fun one.",
+                stack: ["Java", "Maven"],
+                href: "https://github.com/Muhammad-Usman-ayyaz/final-project",
+              },
+            ].map((p) => (
+              <li key={p.title} data-reveal className="flex flex-col rounded-xl border border-line bg-raised/40 p-6">
+                <div>
+                  <Badge tone="default">{p.tag}</Badge>
+                </div>
+                <h3 className="mt-4 text-xl font-semibold">{p.title}</h3>
+                <p className="mt-2 text-[15px] text-muted">{p.body}</p>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {p.stack.map((t) => (
+                    <span key={t} className="rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted">{t}</span>
+                  ))}
+                </div>
+                {p.href && (
+                  <a
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-block text-sm font-semibold text-brand-ink hover:text-ink"
+                  >
+                    See the code on GitHub
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
