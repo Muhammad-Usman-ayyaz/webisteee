@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MotionLayer from "@/components/motion/MotionLayer";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kova-lab.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kova-lab-site.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
