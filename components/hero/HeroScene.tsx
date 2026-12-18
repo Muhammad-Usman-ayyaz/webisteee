@@ -10,6 +10,17 @@ import { useEffect, useRef, useState } from "react";
 export default function HeroScene({ className = "" }: { className?: string }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
+  const [light, setLight] = useState(false);
+
+  // Rebuild the scene when the visitor switches between the dark and light theme.
+  useEffect(() => {
+    const root = document.documentElement;
+    const read = () => setLight(root.classList.contains("theme-light"));
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => mo.disconnect();
+  }, []);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -57,9 +68,12 @@ export default function HeroScene({ className = "" }: { className?: string }) {
         return t;
       })();
 
-      const blue = new THREE.Color("#5C7A00");
-      const cyan = new THREE.Color("#C5F02C");
-      const white = new THREE.Color("#F2F4EF");
+      // Colours follow the site theme: bright lime and white on dark, deep green and ink on light.
+      const isLight = () => light;
+      const blend = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+      const blue = new THREE.Color(isLight() ? "#2F6B00" : "#5C7A00");
+      const cyan = new THREE.Color(isLight() ? "#3A7300" : "#C5F02C");
+      const white = new THREE.Color(isLight() ? "#0A0C0F" : "#F2F4EF");
 
       // 1. Node sphere (Fibonacci distribution) with a little organic displacement.
       const N = small ? 260 : 420;
@@ -88,7 +102,7 @@ export default function HeroScene({ className = "" }: { className?: string }) {
         vertexColors: true,
         transparent: true,
         depthWrite: false,
-        blending: THREE.AdditiveBlending,
+        blending: blend,
         opacity: 0,
       });
       group.add(new THREE.Points(nodeGeo, nodeMat));
@@ -117,7 +131,7 @@ export default function HeroScene({ className = "" }: { className?: string }) {
         vertexColors: true,
         transparent: true,
         opacity: 0,
-        blending: THREE.AdditiveBlending,
+        blending: blend,
         depthWrite: false,
       });
       group.add(new THREE.LineSegments(linkGeo, linkMat));
@@ -129,7 +143,7 @@ export default function HeroScene({ className = "" }: { className?: string }) {
         wireframe: true,
         transparent: true,
         opacity: 0,
-        blending: THREE.AdditiveBlending,
+        blending: blend,
         depthWrite: false,
       });
       const core = new THREE.Mesh(coreGeo, coreMat);
@@ -152,7 +166,7 @@ export default function HeroScene({ className = "" }: { className?: string }) {
         transparent: true,
         opacity: 0,
         depthWrite: false,
-        blending: THREE.AdditiveBlending,
+        blending: blend,
       });
       const ring = new THREE.Points(ringGeo, ringMat);
       ring.rotation.set(1.15, 0, 0.35);
@@ -243,7 +257,7 @@ export default function HeroScene({ className = "" }: { className?: string }) {
       disposed = true;
       cleanup();
     };
-  }, []);
+  }, [light]);
 
   return (
     <div className={`relative ${className}`}>

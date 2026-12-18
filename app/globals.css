@@ -24,6 +24,11 @@
   --accent: 197 240 44;
   --on-brand: 10 12 15; /* dark text/icons on the lime fill */
   --glow: 197, 240, 44;
+  --tint: 255 255 255; /* what translucent "white" overlays mean on this theme */
+  --glass-a: rgba(20, 24, 29, 0.78);
+  --glass-b: rgba(10, 12, 15, 0.72);
+  --glass-edge: rgba(155, 164, 174, 0.16);
+  --glass-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
 }
 
 .theme-dark { color: rgb(var(--ink)); color-scheme: dark; }
@@ -38,6 +43,11 @@
   --line-strong: rgba(86, 96, 107, 0.28);
   --brand-ink: 58 115 0; /* darker lime-green for text on light: 5.5:1 */
   --accent: 58 115 0;
+  --tint: 10 12 15;
+  --glass-a: rgba(255, 255, 255, 0.86);
+  --glass-b: rgba(247, 248, 245, 0.82);
+  --glass-edge: rgba(86, 96, 107, 0.22);
+  --glass-shadow: 0 24px 60px -24px rgba(10, 12, 15, 0.28);
   color-scheme: light;
   background: rgb(var(--surface));
   color: rgb(var(--ink));
@@ -120,12 +130,11 @@ select option { background: #14181d; color: #f2f4ef; }
 
 /* Glass panel: used sparingly for floating interface previews. */
 .glass {
-  background: linear-gradient(180deg, rgba(20, 24, 29, 0.78), rgba(10, 12, 15, 0.72));
-  border: 1px solid rgba(155, 164, 174, 0.16);
+  background: linear-gradient(180deg, var(--glass-a), var(--glass-b));
+  border: 1px solid var(--glass-edge);
   box-shadow:
     0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
-    0 24px 60px -20px rgba(0, 0, 0, 0.7),
-    0 0 0 1px rgba(10, 12, 15, 0.4);
+    var(--glass-shadow);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
 }
@@ -235,3 +244,36 @@ select option { background: #14181d; color: #f2f4ef; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ------------------------------------------------------------------
+   Light mode: translucent white overlays become ink-tinted overlays.
+   --tint is white inside .theme-dark, so dark demos are unchanged.
+------------------------------------------------------------------- */
+.theme-light .bg-white\/\[0\.03\] { background-color: rgb(var(--tint) / 0.03); }
+.theme-light .bg-white\/10 { background-color: rgb(var(--tint) / 0.1); }
+.theme-light .border-white\/\[0\.06\] { border-color: rgb(var(--tint) / 0.06); }
+.theme-light .border-white\/\[0\.08\] { border-color: rgb(var(--tint) / 0.08); }
+.theme-light .bg-white\/\[0\.07\] { background-color: rgb(var(--tint) / 0.07); }
+.theme-light .border-white\/\[0\.07\] { border-color: rgb(var(--tint) / 0.07); }
+.theme-light .bg-white\/\[0\.06\] { background-color: rgb(var(--tint) / 0.06); }
+.theme-light .bg-white\/\[0\.04\] { background-color: rgb(var(--tint) / 0.04); }
+.theme-light .hover\:bg-white\/\[0\.03\]:hover { background-color: rgb(var(--tint) / 0.03); }
+.theme-light .bg-white\/15 { background-color: rgb(var(--tint) / 0.15); }
+.theme-light .divide-white\/\[0\.05\] > :not([hidden]) ~ :not([hidden]) { border-color: rgb(var(--tint) / 0.05); }
+.theme-light .border-white\/15 { border-color: rgb(var(--tint) / 0.15); }
+.theme-light .border-white\/10 { border-color: rgb(var(--tint) / 0.1); }
+.theme-light .bg-white\/\[0\.08\] { background-color: rgb(var(--tint) / 0.08); }
+.theme-light .bg-white\/\[0\.05\] { background-color: rgb(var(--tint) / 0.05); }
+.theme-light .bg-white\/80 { background-color: rgb(var(--tint) / 0.8); }
+.theme-light .bg-white\/5 { background-color: rgb(var(--tint) / 0.05); }
+.theme-light .hover\:border-white\/25:hover { border-color: rgb(var(--tint) / 0.25); }
+.theme-light .hover\:bg-white\/\[0\.06\]:hover { background-color: rgb(var(--tint) / 0.06); }
+.theme-light .hover\:bg-white\/\[0\.05\]:hover { background-color: rgb(var(--tint) / 0.05); }
+.theme-light .hover\:bg-white\/\[0\.02\]:hover { background-color: rgb(var(--tint) / 0.02); }
+.theme-light .focus\:bg-white\/\[0\.05\]:focus { background-color: rgb(var(--tint) / 0.05); }
+.theme-light .divide-white\/\[0\.06\] > :not([hidden]) ~ :not([hidden]) { border-color: rgb(var(--tint) / 0.06); }
+.theme-light .disabled\:border-white\/\[0\.06\]:disabled { border-color: rgb(var(--tint) / 0.06); }
+.theme-light .border-white\/\[0\.09\] { border-color: rgb(var(--tint) / 0.09); }
+.theme-light select option { background: #ffffff; color: #0a0c0f; }
+.theme-light .theme-dark select option { background: #14181d; color: #f2f4ef; }
+.theme-light .bg-aurora { opacity: 0.7; }

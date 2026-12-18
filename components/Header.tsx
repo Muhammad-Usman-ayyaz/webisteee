@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ThemeToggle from "@/components/ThemeToggle";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Logo from "./Logo";
@@ -74,7 +75,7 @@ export default function Header() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={`transition-[background-color,border-color,backdrop-filter] duration-500 ${
-          solid ? "border-b border-line bg-[#0a0c0f]/75 backdrop-blur-xl backdrop-saturate-150" : "border-b border-transparent"
+          solid ? "border-b border-line bg-surface/75 backdrop-blur-xl backdrop-saturate-150" : "border-b border-transparent"
         }`}
       >
         <div className="mx-auto flex h-[68px] max-w-page items-center justify-between gap-6 px-5 md:px-8">
@@ -111,6 +112,7 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             <span className="hidden sm:inline-flex">
               <Magnetic strength={0.2}>
                 <Link href={brand.bookingUrl} className={`${buttonStyles.base} ${buttonStyles.primary} px-4 py-2 text-[14px]`}>
@@ -144,7 +146,7 @@ export default function Header() {
       <div
         id="mobile-menu"
         inert={!open}
-        className={`fixed inset-x-0 bottom-0 top-[68px] overflow-y-auto bg-[#0a0c0f]/95 backdrop-blur-2xl transition-[opacity,visibility] duration-300 lg:hidden ${
+        className={`fixed inset-x-0 bottom-0 top-[68px] overflow-y-auto bg-surface/95 backdrop-blur-2xl transition-[opacity,visibility] duration-300 lg:hidden ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >

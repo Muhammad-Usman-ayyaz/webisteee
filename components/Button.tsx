@@ -8,6 +8,8 @@ type Props = {
   size?: "md" | "lg";
   magnetic?: boolean;
   arrow?: boolean;
+  /** Opens in a new tab (for links that leave this site). */
+  external?: boolean;
   className?: string;
 };
 
@@ -36,10 +38,15 @@ export default function Button({
   size = "lg",
   magnetic = false,
   arrow = false,
+  external = false,
   className = "",
 }: Props) {
   const link = (
-    <Link href={href} className={`${buttonStyles.base} ${buttonStyles[variant]} ${buttonStyles[size]} ${className}`}>
+    <Link
+      href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className={`${buttonStyles.base} ${buttonStyles[variant]} ${buttonStyles[size]} ${className}`}
+    >
       {variant === "primary" && (
         <span
           aria-hidden="true"

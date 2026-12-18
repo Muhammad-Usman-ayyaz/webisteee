@@ -33,7 +33,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* Marks that JS runs, so reveal animations may start hidden. Without JS everything stays visible. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');try{if(localStorage.getItem('kova-theme')==='light')document.documentElement.classList.add('theme-light')}catch(e){}" }} />
       </head>
       <body>
         <a

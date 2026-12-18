@@ -69,7 +69,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="relative border-t border-line px-5 py-6 text-center text-xs text-muted">
-        © {new Date().getFullYear()} {brand.fullName}. Demos shown on this site are concept projects with sample data.
+        © {new Date().getFullYear()} {brand.fullName}. Demos on this site use sample data. Client names are withheld.
       </div>
     </footer>
   );
