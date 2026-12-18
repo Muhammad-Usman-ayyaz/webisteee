@@ -18,7 +18,7 @@ export const brand = {
   location: "Remote team",
   // Optional: set NEXT_PUBLIC_FORMSPREE_ID (from formspree.io) to have Contact and Request a
   // quote submit there instead of opening the visitor's email app.
-  formspreeId: process.env.NEXT_PUBLIC_FORMSPREE_ID ?? "",
+  formspreeId: process.env.NEXT_PUBLIC_FORMSPREE_ID ?? "mgaylnwy",
 };
 
 export const nav = [
