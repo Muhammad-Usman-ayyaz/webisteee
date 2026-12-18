@@ -129,6 +129,7 @@ export default function OurWorkPage() {
                 title: "AI resume builder",
                 body: "A resume builder with an ATS checker that scores a resume against a job description, suggests improvements and re-scores it. It has a resume editor, PDF export and a marketing landing page.",
                 stack: ["React", "Express", "FastAPI", "Gemini", "Next.js"],
+                live: "https://cvbuilder-chi-three.vercel.app/",
                 href: "https://github.com/Muhammad-Usman-ayyaz/cvbuilder",
               },
               {
@@ -156,15 +157,19 @@ export default function OurWorkPage() {
                     <span key={t} className="rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted">{t}</span>
                   ))}
                 </div>
-                {p.href && (
-                  <a
-                    href={p.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 inline-block text-sm font-semibold text-brand-ink hover:text-ink"
-                  >
-                    See the code on GitHub
-                  </a>
+                {(p.live || p.href) && (
+                  <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+                    {p.live && (
+                      <a href={p.live} target="_blank" rel="noopener noreferrer" className="text-brand-ink hover:text-ink">
+                        Try it live
+                      </a>
+                    )}
+                    {p.href && (
+                      <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-brand-ink hover:text-ink">
+                        See the code on GitHub
+                      </a>
+                    )}
+                  </div>
                 )}
               </li>
             ))}
