@@ -52,7 +52,7 @@ export default function Footer() {
           {wa && (
             <p>
               <a href={wa} className="transition-colors hover:text-ink">
-                WhatsApp
+                WhatsApp {brand.phone}
               </a>
             </p>
           )}

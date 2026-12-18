@@ -8,14 +8,12 @@ Next.js (App Router) + Tailwind CSS. Static pages, no database.
     npm run build    # production build
 
 ## Rename the agency or change contact details
-Edit `lib/brand.ts` (name, full name, logo letter, email, WhatsApp, booking link).
+Edit `lib/brand.ts` (name, full name, logo letter, email, WhatsApp, phone).
 The colours and fonts are in `app/globals.css` and `tailwind.config.ts`.
 Animations: `components/motion/MotionLayer.tsx` (GSAP + ScrollTrigger; add `data-reveal` to any element).
 The 3D hero is `components/hero/HeroScene.tsx` (three.js, loaded lazily).
 
-## Before launch (TODO)
-- Set a real business email, WhatsApp number and booking link (in `lib/brand.ts`, or as Vercel environment
-  variables: NEXT_PUBLIC_CONTACT_EMAIL, NEXT_PUBLIC_WHATSAPP, NEXT_PUBLIC_BOOKING_URL).
+## Before launch
 - Have the Privacy and Terms pages reviewed by a lawyer before launch (they're written and finished, just not
   legally reviewed).
 - Set `NEXT_PUBLIC_FORMSPREE_ID` (from formspree.io) on Vercel to have Contact and Request a quote submit

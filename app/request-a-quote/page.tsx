@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import EnquiryForm from "@/components/EnquiryForm";
 import { PageHero } from "@/components/Page";
+import { brand } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "Request a Quote",
@@ -21,6 +22,17 @@ export default function QuotePage() {
           <div data-reveal className="rounded-xl border border-line bg-gradient-to-b from-raised/70 to-raised/20 p-6 shadow-[0_40px_120px_-60px_rgba(197,240,44,0.6)] md:p-10">
             <EnquiryForm mode="quote" />
           </div>
+          <p className="mt-6 text-center text-sm text-muted">
+            Prefer to talk first? Email{" "}
+            <a className="break-all font-medium text-brand-ink hover:text-ink" href={`mailto:${brand.email}`}>
+              {brand.email}
+            </a>{" "}
+            or WhatsApp{" "}
+            <a className="font-medium text-brand-ink hover:text-ink" href={`https://wa.me/${brand.whatsapp}`}>
+              {brand.phone}
+            </a>
+            .
+          </p>
         </div>
       </section>
     </>

@@ -58,7 +58,7 @@ export default function ContactPage() {
                     <span>
                       <span className="block text-sm text-muted">WhatsApp</span>
                       <a className="font-medium text-brand-ink hover:text-ink" href={wa}>
-                        Message us
+                        {brand.phone}
                       </a>
                     </span>
                   </li>
