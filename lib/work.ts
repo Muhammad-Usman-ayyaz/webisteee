@@ -38,18 +38,18 @@ export const clientWork: Work[] = [
     slug: "resume-builder",
     tag: "Client work",
     title: "AI Resume Builder",
-    summary: "A resume builder with an ATS checker that scores a resume against a job description, then suggests fixes.",
+    summary: "A web app for writing a resume with templates and exporting it as a PDF, with a landing page for new visitors.",
     points: [
       "Resume editor with templates and PDF export.",
-      "ATS checker: scores a resume, suggests improvements and re-scores it.",
       "A marketing landing page for new visitors.",
     ],
-    stack: ["React", "Express", "FastAPI", "Gemini", "Next.js"],
+    stack: ["React", "Express", "Next.js"],
     links: [
       { label: "Try it live", href: "https://cvbuilder-chi-three.vercel.app/" },
       { label: "See the code", href: "https://github.com/Muhammad-Usman-ayyaz/cvbuilder" },
     ],
     shot: "resume-builder",
+    note: "An AI resume checker is written but not switched on in the live demo yet.",
   },
   {
     slug: "pos",
