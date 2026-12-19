@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Card, CtaBand, PageHero, Section } from "@/components/Page";
 import ProcessTimeline from "@/components/ProcessTimeline";
-import { brand } from "@/lib/brand";
+import { brand, founders } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "About",
@@ -21,8 +21,47 @@ export default function AboutPage() {
         eyebrow="About"
         title="A small remote team that builds practical software."
         highlight={["practical"]}
-        lead={`${brand.fullName} is a small team that builds websites, business systems, automation and AI tools. We work with clients remotely, in English, and aim to be easy to work with: clear scope, plain language, honest advice.`}
+        lead={`${brand.fullName} was started by two founders, Laraib Qadeer and Usman Ayyaz. We build websites, business systems, automation and AI tools, work with clients remotely in English, and aim to be easy to work with: clear scope, plain language, honest advice.`}
       />
+
+      <Section tone="light" eyebrow="Founders" title="The two people behind Kova Lab">
+        <div className="relative">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[46rem] max-w-full -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(197,240,44,0.35),transparent)]"
+          />
+          <div className="relative grid grid-cols-1 gap-5 md:grid-cols-2">
+            {founders.map((f) => (
+              <article
+                key={f.name}
+                data-reveal
+                className="flex flex-col rounded-2xl border border-line bg-raised p-7 shadow-[0_18px_44px_-22px_rgba(15,23,42,0.22)] md:p-9"
+              >
+                <div className="flex items-center gap-5">
+                  <span
+                    aria-hidden="true"
+                    className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-brand font-display text-3xl font-semibold text-on-brand shadow-[0_10px_28px_-10px_rgba(197,240,44,0.9)]"
+                  >
+                    {f.initial}
+                  </span>
+                  <div>
+                    <h3 className="text-2xl font-semibold leading-tight">{f.name}</h3>
+                    <p className="mt-1 text-[15px] font-semibold text-brand-ink">{f.role}</p>
+                  </div>
+                </div>
+                <p className="mt-6 text-[15px] leading-relaxed text-muted">{f.blurb}</p>
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {f.focus.map((item) => (
+                    <li key={item} className="rounded-full border border-line-strong px-3 py-1 text-[13px] font-medium">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </Section>
 
       <Section eyebrow="Principles" title="How we work">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">

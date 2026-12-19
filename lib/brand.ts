@@ -21,6 +21,26 @@ export const brand = {
   formspreeId: process.env.NEXT_PUBLIC_FORMSPREE_ID ?? "mgaylnwy",
 };
 
+// The people behind the agency, shown on the About page.
+export const founders = [
+  {
+    name: "Laraib Qadeer",
+    initial: "L",
+    role: "Co-founder and CEO",
+    blurb:
+      "Leads the company. Talks with clients, shapes the scope of each project and keeps the work on track from the first call to launch.",
+    focus: ["Client conversations", "Project scope and planning", "Final sign-off"],
+  },
+  {
+    name: "Usman Ayyaz",
+    initial: "U",
+    role: "Co-founder and CTO",
+    blurb:
+      "Leads the technical side. Designs how each system is built, writes the code and makes sure it is tested and running before handover.",
+    focus: ["Software and AI engineering", "Testing and hosting", "Technical decisions"],
+  },
+];
+
 export const nav = [
   { href: "/services", label: "Services" },
   { href: "/ai-solutions", label: "AI Solutions" },
