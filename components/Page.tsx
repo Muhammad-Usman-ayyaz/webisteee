@@ -85,8 +85,9 @@ export function Section({
   highlight?: string[];
   className?: string;
 }) {
-  const toneClass =
-    tone === "light" ? "theme-light" : tone === "raised" ? "border-y border-line bg-gradient-to-b from-raised/60 to-surface" : "";
+  // Both "light" and "raised" are bands that follow the site theme: a slightly different surface
+  // in dark mode and in light mode. (They used to force a white band, which broke dark mode.)
+  const toneClass = tone === "light" || tone === "raised" ? "border-y border-line bg-gradient-to-b from-raised/70 to-surface" : "";
   return (
     <section id={id} className={`relative scroll-mt-24 ${toneClass} ${className}`}>
       <div className="mx-auto max-w-page px-5 py-20 md:px-8 md:py-28">
