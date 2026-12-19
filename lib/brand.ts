@@ -8,7 +8,7 @@ export const brand = {
   tagline: "Software and AI that take manual work off your business.",
   description:
     "Kova Lab builds websites, business systems, automation and AI assistants for small and mid-sized businesses.",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "usmanayyazali@gmail.com",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "kovalabs.tech@gmail.com",
   // International format, digits only (used in the wa.me link).
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "923184364804",
   // The same number as shown to visitors.
